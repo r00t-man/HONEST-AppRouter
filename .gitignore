@@ -8,3 +8,4 @@ dist/
 state.json
 secrets/
 *.log
+installer/payload/

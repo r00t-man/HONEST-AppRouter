@@ -173,6 +173,7 @@ sudo env HONEST_PURGE_DATA=1 dpkg --purge honest-approuter
 | Файл | Что это | Размер |
 |---|---|---|
 | `HONEST-AppRouter-Setup-v0.3.0-alpha-x64.exe` | установщик Inno Setup: ярлыки, запись в «Установка и удаление программ» | ~58 МБ |
+| `HONEST-AppRouter-Cyber-v0.3.0-alpha-x64.exe` | фирменный установщик Cyber: WPF-лаунчер с анимацией и прогрессом, внутри тот же установщик | ~122 МБ |
 | `HONEST-AppRouter-Portable-v0.3.0-alpha-x64.zip` | портативная сборка: распаковать и запустить `Honest.AppRouter.exe` | ~79 МБ |
 
 Проверка суммы перед запуском:
@@ -181,7 +182,7 @@ sudo env HONEST_PURGE_DATA=1 dpkg --purge honest-approuter
 Get-FileHash .\HONEST-AppRouter-Setup-v0.3.0-alpha-x64.exe -Algorithm SHA256
 ```
 
-Ожидается `cc3e8c52cc8d6355ea4a7af3beb42ad2ed716600328c68ade25e6c92aadb90e9`
+Ожидается `cc3e8c52cc8d6355ea4a7af3beb42ad2ed716600328c68ade25e6c92aadb90e9` (Setup), `cc09531586d1a1b7614d0cfaa398394a45e46c1a843cedb96c37e52c2a3da49b` (Cyber)
 (полный список — в `SHA256SUMS.txt` релиза).
 
 Установщик не подписан сертификатом Code Signing — SmartScreen может показать предупреждение,

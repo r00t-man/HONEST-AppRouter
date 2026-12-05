@@ -1,2 +1,3 @@
 cc3e8c52cc8d6355ea4a7af3beb42ad2ed716600328c68ade25e6c92aadb90e9  HONEST-AppRouter-Setup-v0.3.0-alpha-x64.exe
+cc09531586d1a1b7614d0cfaa398394a45e46c1a843cedb96c37e52c2a3da49b  HONEST-AppRouter-Cyber-v0.3.0-alpha-x64.exe
 c043f2518a16efc5f84e6d5bc376ccc8dfc0b483d8d3f6c7df55afe60a564262  HONEST-AppRouter-Portable-v0.3.0-alpha-x64.zip
