@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Honest.AppRouter.UI</RootNamespace>
+    <AssemblyName>Honest.AppRouter</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <FileVersion>0.2.0.0</FileVersion>
+    <AssemblyVersion>0.2.0.0</AssemblyVersion>
+    <Company>HONEST VPN</Company>
+    <Product>HONEST AppRouter</Product>
+    <AssemblyTitle>HONEST AppRouter — Intelligent Application Routing</AssemblyTitle>
+    <Description>Выборочная маршрутизация трафика приложений Windows через VLESS/SOCKS5/HTTP</Description>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Honest.AppRouter.Core\Honest.AppRouter.Core.csproj" />
+    <ProjectReference Include="..\Honest.AppRouter.Infrastructure\Honest.AppRouter.Infrastructure.csproj" />
+    <ProjectReference Include="..\Honest.AppRouter.Xray\Honest.AppRouter.Xray.csproj" />
+    <ProjectReference Include="..\Honest.AppRouter.ProxyBridge\Honest.AppRouter.ProxyBridge.csproj" />
+    <ProjectReference Include="..\Honest.AppRouter.Network\Honest.AppRouter.Network.csproj" />
+    <ProjectReference Include="..\Honest.AppRouter.Security\Honest.AppRouter.Security.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      UseWindowsForms добавляет неявные using System.Drawing и System.Windows.Forms,
+      которые конфликтуют с типами WPF (Brush, Color, Size, Application, UserControl).
+      Убираем их: WinForms используется только для трея и диалогов, там using задан явно.
+    -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\honest-logo-full.png" />
+    <Resource Include="Assets\honest-logo-mark.png" />
+    <Resource Include="Assets\tray-stopped.ico" />
+    <Resource Include="Assets\tray-ready.ico" />
+    <Resource Include="Assets\tray-active.ico" />
+    <Resource Include="Assets\tray-warning.ico" />
+    <Resource Include="Assets\tray-error.ico" />
+  </ItemGroup>
+
+  <!-- Ядро Xray поставляется рядом с EXE, чтобы сборка была переносимой. -->
+  <ItemGroup>
+    <None Include="..\..\vendor\xray\xray.exe"
+          Link="xray\xray.exe"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\vendor\xray\geoip.dat"
+          Link="xray\geoip.dat"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\vendor\xray\geosite.dat"
+          Link="xray\geosite.dat"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

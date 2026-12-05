@@ -1,0 +1,182 @@
+<UserControl x:Class="Honest.AppRouter.UI.Views.RulesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Honest.AppRouter.UI.Controls"
+             Background="Transparent">
+
+    <Grid Margin="24,16,18,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" Style="{StaticResource Text.Caption}"
+                       Text="{Binding RulesPage.ConflictSummary}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Добавить правило" Style="{StaticResource PrimaryButton}" Command="{Binding RulesPage.AddCommand}" />
+                <Button Content="Выше" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Command="{Binding RulesPage.MoveUpCommand}" />
+                <Button Content="Ниже" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Command="{Binding RulesPage.MoveDownCommand}" />
+                <Button Content="Сохранить" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Command="{Binding RulesPage.SaveCommand}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.45*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Список правил -->
+            <Border Grid.Column="0" Style="{StaticResource CardFlat}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#1B1830" CornerRadius="14,14,0,0"
+                            BorderBrush="{StaticResource Brush.Stroke.Subtle}" BorderThickness="0,0,0,1">
+                        <Grid Margin="14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="44" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="90" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="#" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="правило" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="действие" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="3" Text="вкл" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <ListBox Grid.Row="1" ItemsSource="{Binding RulesPage.Items}"
+                             SelectedItem="{Binding RulesPage.Selected, Mode=TwoWay}"
+                             Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             VirtualizingPanel.IsVirtualizing="True">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Bd" Background="Transparent" BorderBrush="{StaticResource Brush.Stroke.Subtle}"
+                                                    BorderThickness="0,0,0,1" Padding="14,8">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource Brush.Fill.Subtle}" />
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#2A2454" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="44" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="90" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Priority}" Style="{StaticResource Text.Mono}"
+                                               VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Body}"
+                                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                        <TextBlock Text="{Binding ConditionSummary}" Style="{StaticResource Text.Caption}"
+                                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                    </StackPanel>
+                                    <controls:StatusBadge Grid.Column="2" Text="{Binding Action}" Tone="brand"
+                                                          HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                    <ToggleButton Grid.Column="3" Style="{StaticResource Switch}" IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                                  HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- Инспектор -->
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Правило" Style="{StaticResource Text.CardTitle}" />
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                        <StackPanel Visibility="{Binding RulesPage.HasSelection, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Название" Style="{StaticResource Text.Overline}" Margin="0,0,0,4" />
+                            <TextBox Style="{StaticResource Input}" Text="{Binding RulesPage.Selected.Name, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Процесс или маска" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <TextBox Style="{StaticResource Input}" Text="{Binding RulesPage.Selected.ProcessName, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Полный путь EXE (необязательно)" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <TextBox Style="{StaticResource Input}" Text="{Binding RulesPage.Selected.ExecutablePath, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Домены (через ;)" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <TextBox Style="{StaticResource Input}" Text="{Binding RulesPage.Selected.Domains, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="IP / CIDR / диапазоны" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <TextBox Style="{StaticResource Input}" Text="{Binding RulesPage.Selected.Addresses, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Порты (80; 1000-2000)" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <TextBox Style="{StaticResource Input}" Text="{Binding RulesPage.Selected.Ports, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Text="Протокол" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <ComboBox Style="{StaticResource Combo}" ItemsSource="{Binding RulesPage.Protocols}"
+                                      SelectedItem="{Binding RulesPage.SelectedProtocol, Mode=TwoWay}" />
+
+                            <TextBlock Text="Маршрут" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <ComboBox Style="{StaticResource Combo}" ItemsSource="{Binding RulesPage.Targets}"
+                                      SelectedItem="{Binding RulesPage.SelectedTarget, Mode=TwoWay}" />
+
+                            <TextBlock Text="Приоритет" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                            <TextBox Style="{StaticResource Input}" Text="{Binding RulesPage.Selected.Priority, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Проксировать loopback" Style="{StaticResource Text.Body}" />
+                                    <TextBlock Text="LocalhostViaProxy — включайте только для локального прокси" Style="{StaticResource Text.Caption}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                              IsChecked="{Binding RulesPage.Selected.LocalhostViaProxy, Mode=TwoWay}" />
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0"
+                                Visibility="{Binding RulesPage.HasSelection, Converter={StaticResource BoolToVis}}">
+                        <Button Content="Дублировать" Style="{StaticResource SecondaryButton}" Command="{Binding RulesPage.DuplicateCommand}" />
+                        <Button Content="Удалить" Style="{StaticResource DangerButton}" Margin="8,0,0,0" Command="{Binding RulesPage.RemoveCommand}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

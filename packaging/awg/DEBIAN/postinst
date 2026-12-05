@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+if ! id honest-awg >/dev/null 2>&1; then
+  useradd --system --no-create-home --shell /usr/sbin/nologin honest-awg >/dev/null 2>&1 || true
+fi
+
+if getent group honest-approuter >/dev/null 2>&1; then
+  usermod -aG honest-approuter honest-awg >/dev/null 2>&1 || true
+fi
+
+systemctl daemon-reload || true
+
+# Служба НЕ включается и НЕ запускается: это отдельное действие пользователя.
+cat <<'TXT'
+
+Модуль AmneziaWG установлен. Служба оставлена выключенной.
+  Включить:  sudo har awg enable
+  Проверить: har module list
+TXT
+
+exit 0

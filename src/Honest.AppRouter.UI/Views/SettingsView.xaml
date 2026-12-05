@@ -1,0 +1,253 @@
+<UserControl x:Class="Honest.AppRouter.UI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Honest.AppRouter.UI.Controls"
+             Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,16,18,24">
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource Text.Caption}" VerticalAlignment="Center"
+                           Text="Изменения применяются к новым запускам компонентов. Сохраните настройки после правок." />
+                <Button Grid.Column="1" Content="Сохранить настройки" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding SystemPage.SaveSettingsCommand}" />
+            </Grid>
+
+            <WrapPanel>
+                <!-- Общие -->
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Общие" Style="{StaticResource Text.CardTitle}" />
+                        <Rectangle Style="{StaticResource Divider}" Margin="0,10" />
+
+                        <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Автозапуск с Windows" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="По умолчанию выключен" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.AutostartWithWindows, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Сворачивать в трей при закрытии" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="Приложение продолжает работать в фоне" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.MinimizeToTrayOnClose, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Запускать свёрнутым" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="Только значок в трее" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.StartMinimized, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Спрашивать при выходе с активной маршрутизацией" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="Сохранить политику безопасности" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.ConfirmExitWithActiveRouting, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Сетевое ядро -->
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Сетевое ядро" Style="{StaticResource Text.CardTitle}" />
+                        <Rectangle Style="{StaticResource Divider}" Margin="0,10" />
+
+                        <TextBlock Text="Путь к xray.exe" Style="{StaticResource Text.Overline}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SystemPage.Settings.XrayExecutablePath, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Text="Порт Stats API" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SystemPage.Settings.XrayApiPort, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Text="Уровень журнала ядра" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SystemPage.Settings.LogLevel, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Один управляемый экземпляр Xray" Style="{StaticResource Text.Body}" TextWrapping="Wrap" />
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.PreferSingleXrayInstance, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Политики -->
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Политики маршрутизации" Style="{StaticResource Text.CardTitle}" />
+                        <Rectangle Style="{StaticResource Divider}" Margin="0,10" />
+
+                        <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Разрешить DIRECT-fallback" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="Не рекомендуется: трафик уйдёт в обход VPN" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.AllowDirectFallback, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="DNS через прокси" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="domainStrategy IPIfNonMatch" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.RouteDnsThroughProxy, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Блокировать QUIC (UDP/443)" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="Если транспорт не поддерживает UDP" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.BlockQuicUdpWhenUnsupported, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Маршрутизировать локальные сети" Style="{StaticResource Text.Body}" />
+                                <TextBlock Text="SMB, NAS, RDP — по умолчанию напрямую" Style="{StaticResource Text.Caption}" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.RouteLocalNetworks, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Проверки и журналы -->
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Проверки доступности и журналы" Style="{StaticResource Text.CardTitle}" />
+                        <Rectangle Style="{StaticResource Divider}" Margin="0,10" />
+
+                        <TextBlock Text="Интервал проверки, секунд" Style="{StaticResource Text.Overline}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SystemPage.Settings.HealthCheckIntervalSeconds, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Text="Таймаут проверки, секунд" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SystemPage.Settings.HealthCheckTimeoutSeconds, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Text="Сервис определения внешнего IP" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SystemPage.Settings.ExternalIpEndpoint, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Text="Интервал обновления подписок, минут" Style="{StaticResource Text.Overline}" Margin="0,10,0,4" />
+                        <TextBox Style="{StaticResource Input}" Text="{Binding SystemPage.Settings.SubscriptionUpdateMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Приватность -->
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Приватность" Style="{StaticResource Text.CardTitle}" />
+                        <Rectangle Style="{StaticResource Divider}" Margin="0,10" />
+
+                        <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Телеметрия" Style="{StaticResource Text.Body}" VerticalAlignment="Center" />
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.TelemetryEnabled, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Скрывать UUID и ключи в интерфейсе" Style="{StaticResource Text.Body}" VerticalAlignment="Center" />
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.HideSecretsInUi, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Очищать секреты в отчётах" Style="{StaticResource Text.Body}" VerticalAlignment="Center" />
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.ScrubSecretsFromReports, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Писать журнал на диск" Style="{StaticResource Text.Body}" VerticalAlignment="Center" />
+                            <ToggleButton Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center"
+                                          IsChecked="{Binding SystemPage.Settings.LogToDisk, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Пути -->
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Расположение данных" Style="{StaticResource Text.CardTitle}" />
+                        <Rectangle Style="{StaticResource Divider}" Margin="0,10" />
+                        <TextBlock Text="{Binding SystemPage.DataPath}" Style="{StaticResource Text.Mono}" FontSize="11" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding SystemPage.LogPath}" Style="{StaticResource Text.Mono}" FontSize="11"
+                                   TextWrapping="Wrap" Margin="0,6,0,0" />
+                        <Button Content="Открыть каталог" Style="{StaticResource SecondaryButton}" Margin="0,12,0,0"
+                                HorizontalAlignment="Left" Command="{Binding OpenDataFolderCommand}" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

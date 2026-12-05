@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Honest.AppRouter.Tests</RootNamespace>
+    <AssemblyName>Honest.AppRouter.Tests</AssemblyName>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Honest.AppRouter.Core\Honest.AppRouter.Core.csproj" />
+    <ProjectReference Include="..\..\src\Honest.AppRouter.Infrastructure\Honest.AppRouter.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Honest.AppRouter.Xray\Honest.AppRouter.Xray.csproj" />
+    <ProjectReference Include="..\..\src\Honest.AppRouter.Network\Honest.AppRouter.Network.csproj" />
+    <ProjectReference Include="..\..\src\Honest.AppRouter.ProxyBridge\Honest.AppRouter.ProxyBridge.csproj" />
+    <ProjectReference Include="..\..\src\Honest.AppRouter.Security\Honest.AppRouter.Security.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Honest.AppRouter.Cli\TuiNavigation.cs" Link="Tui\TuiNavigation.cs" />
+  </ItemGroup>
+
+</Project>

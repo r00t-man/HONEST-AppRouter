@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+*.user
+*.suo
+.vs/
+*.pbprofile
+state.json
+secrets/
+*.log

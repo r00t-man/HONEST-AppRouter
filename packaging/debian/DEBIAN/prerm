@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+# Защита от молчаливого понижения версии.
+# @VERSION@ — версия установленного пакета; $2 — версия, которую ставят.
+OWN="@VERSION@"
+NEW="${2:-}"
+
+if [ "$1" = "upgrade" ] && [ -n "$NEW" ] && dpkg --compare-versions "$NEW" lt "$OWN" 2>/dev/null; then
+  if [ "${HONEST_ALLOW_DOWNGRADE:-0}" != "1" ]; then
+    echo "ОТКАЗ: установлен $OWN, ставится $NEW — понижение версии." >&2
+    echo "Осознанно: HONEST_ALLOW_DOWNGRADE=1 dpkg -i <пакет>" >&2
+    exit 1
+  fi
+  echo "ВНИМАНИЕ: разрешено понижение $OWN -> $NEW" >&2
+fi
+
+systemctl stop honest-approuter >/dev/null 2>&1 || true
+
+if [ -f /etc/apt/apt.conf.d/99-honest-approuter ]; then
+  printf '// honest-approuter: пакет обновляется/удаляется, директивы прокси отключены\n' \
+    > /etc/apt/apt.conf.d/99-honest-approuter
+fi
+
+exit 0

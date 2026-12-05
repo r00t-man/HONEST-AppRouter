@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>har</AssemblyName>
+    <RootNamespace>Honest.AppRouter.Cli</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Company>HONEST VPN</Company>
+    <Product>HONEST AppRouter Linux Edition</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Honest.AppRouter.Core\Honest.AppRouter.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Переиспользуем существующий загрузчик подписок (Network) без копирования кода. -->
+    <Compile Include="..\Honest.AppRouter.Network\SubscriptionFetcher.cs" Link="Subscription\SubscriptionFetcher.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ядро Xray поставляется вместе с приложением. -->
+    <None Include="..\..\vendor\xray\xray.exe" Link="xray\xray-linux" Condition="false" />
+  </ItemGroup>
+
+</Project>

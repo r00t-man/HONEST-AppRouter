@@ -1,0 +1,252 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================
+         ЦВЕТОВЫЕ ТОКЕНЫ HONEST AppRouter
+         Базовая палитра из фирменного задания + производные токены,
+         чтобы в разметке не встречались случайные цвета.
+         ============================================================ -->
+
+    <Color x:Key="Color.Background.Deep">#10101F</Color>
+    <Color x:Key="Color.Background.Dark">#15152D</Color>
+    <Color x:Key="Color.Surface">#252343</Color>
+    <Color x:Key="Color.Surface.Elevated">#302B55</Color>
+    <Color x:Key="Color.Primary">#51419A</Color>
+    <Color x:Key="Color.Secondary">#8873DA</Color>
+    <Color x:Key="Color.Lavender">#B8B4F4</Color>
+
+    <Color x:Key="Color.Text.Primary">#F0EEF9</Color>
+    <Color x:Key="Color.Text.Secondary">#A9A2BC</Color>
+    <Color x:Key="Color.Text.Muted">#7C7694</Color>
+
+    <Color x:Key="Color.Accent.Cyan">#00D9FF</Color>
+    <Color x:Key="Color.Accent.Magenta">#FF36AD</Color>
+    <Color x:Key="Color.Accent.Gold">#FFAD19</Color>
+    <Color x:Key="Color.Accent.Brand">#7C5CFF</Color>
+
+    <Color x:Key="Color.State.Success">#32D583</Color>
+    <Color x:Key="Color.State.Warning">#FFAD19</Color>
+    <Color x:Key="Color.State.Error">#FF5277</Color>
+    <Color x:Key="Color.State.Info">#00D9FF</Color>
+
+    <Color x:Key="Color.Stroke.Subtle">#2A2748</Color>
+    <Color x:Key="Color.Stroke.Default">#3A3563</Color>
+    <Color x:Key="Color.Stroke.Strong">#5B5397</Color>
+    <Color x:Key="Color.Fill.Subtle">#14FFFFFF</Color>
+    <Color x:Key="Color.Fill.Medium">#24FFFFFF</Color>
+    <Color x:Key="Color.Scrim">#B3090516</Color>
+
+    <!-- ============================================================
+         КИСТИ
+         ============================================================ -->
+
+    <SolidColorBrush x:Key="Brush.Background.Deep" Color="{StaticResource Color.Background.Deep}" />
+    <SolidColorBrush x:Key="Brush.Background.Dark" Color="{StaticResource Color.Background.Dark}" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.Surface.Elevated" Color="{StaticResource Color.Surface.Elevated}" />
+    <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Color.Primary}" />
+    <SolidColorBrush x:Key="Brush.Secondary" Color="{StaticResource Color.Secondary}" />
+    <SolidColorBrush x:Key="Brush.Lavender" Color="{StaticResource Color.Lavender}" />
+
+    <SolidColorBrush x:Key="Brush.Text.Primary" Color="{StaticResource Color.Text.Primary}" />
+    <SolidColorBrush x:Key="Brush.Text.Secondary" Color="{StaticResource Color.Text.Secondary}" />
+    <SolidColorBrush x:Key="Brush.Text.Muted" Color="{StaticResource Color.Text.Muted}" />
+
+    <SolidColorBrush x:Key="Brush.Accent.Cyan" Color="{StaticResource Color.Accent.Cyan}" />
+    <SolidColorBrush x:Key="Brush.Accent.Magenta" Color="{StaticResource Color.Accent.Magenta}" />
+    <SolidColorBrush x:Key="Brush.Accent.Gold" Color="{StaticResource Color.Accent.Gold}" />
+    <SolidColorBrush x:Key="Brush.Accent.Brand" Color="{StaticResource Color.Accent.Brand}" />
+
+    <SolidColorBrush x:Key="Brush.State.Success" Color="{StaticResource Color.State.Success}" />
+    <SolidColorBrush x:Key="Brush.State.Warning" Color="{StaticResource Color.State.Warning}" />
+    <SolidColorBrush x:Key="Brush.State.Error" Color="{StaticResource Color.State.Error}" />
+    <SolidColorBrush x:Key="Brush.State.Info" Color="{StaticResource Color.State.Info}" />
+
+    <SolidColorBrush x:Key="Brush.Stroke.Subtle" Color="{StaticResource Color.Stroke.Subtle}" />
+    <SolidColorBrush x:Key="Brush.Stroke.Default" Color="{StaticResource Color.Stroke.Default}" />
+    <SolidColorBrush x:Key="Brush.Stroke.Strong" Color="{StaticResource Color.Stroke.Strong}" />
+    <SolidColorBrush x:Key="Brush.Fill.Subtle" Color="{StaticResource Color.Fill.Subtle}" />
+    <SolidColorBrush x:Key="Brush.Fill.Medium" Color="{StaticResource Color.Fill.Medium}" />
+    <SolidColorBrush x:Key="Brush.Scrim" Color="{StaticResource Color.Scrim}" />
+
+    <!-- Тонированные подложки статусов (12-16% непрозрачности) -->
+    <SolidColorBrush x:Key="Brush.Tint.Success" Color="{StaticResource Color.State.Success}" Opacity="0.14" />
+    <SolidColorBrush x:Key="Brush.Tint.Warning" Color="{StaticResource Color.State.Warning}" Opacity="0.14" />
+    <SolidColorBrush x:Key="Brush.Tint.Error" Color="{StaticResource Color.State.Error}" Opacity="0.14" />
+    <SolidColorBrush x:Key="Brush.Tint.Info" Color="{StaticResource Color.State.Info}" Opacity="0.14" />
+    <SolidColorBrush x:Key="Brush.Tint.Brand" Color="{StaticResource Color.Accent.Brand}" Opacity="0.18" />
+    <SolidColorBrush x:Key="Brush.Tint.Lavender" Color="{StaticResource Color.Lavender}" Opacity="0.12" />
+
+    <!-- ============================================================
+         ГРАДИЕНТЫ
+         ============================================================ -->
+
+    <LinearGradientBrush x:Key="Brush.Window.Background" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#141020" Offset="0" />
+        <GradientStop Color="#181327" Offset="0.55" />
+        <GradientStop Color="#15122A" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Sidebar" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#171530" Offset="0" />
+        <GradientStop Color="#12111F" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Header" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1B1732" Offset="0" />
+        <GradientStop Color="#1A1526" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Nav.Active" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#55459F" Offset="0" />
+        <GradientStop Color="#3B2F78" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Banner" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#51419A" Offset="0" />
+        <GradientStop Color="#453792" Offset="0.55" />
+        <GradientStop Color="#382C74" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Button.Primary" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#7C5CFF" Offset="0" />
+        <GradientStop Color="#6344D8" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Button.PrimaryHover" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#8F73FF" Offset="0" />
+        <GradientStop Color="#7153E6" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Button.Danger" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF6B8B" Offset="0" />
+        <GradientStop Color="#D93A5C" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Toggle.On" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#51419A" Offset="0" />
+        <GradientStop Color="#8873DA" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Highlight.Top" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#1FFFFFFF" Offset="0" />
+        <GradientStop Color="#0AFFFFFF" Offset="0.5" />
+        <GradientStop Color="#00FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- ============================================================
+         ГЕОМЕТРИЯ
+         ============================================================ -->
+
+    <CornerRadius x:Key="Radius.Card">14</CornerRadius>
+    <CornerRadius x:Key="Radius.CardSmall">12</CornerRadius>
+    <CornerRadius x:Key="Radius.Inner">10</CornerRadius>
+    <CornerRadius x:Key="Radius.Button">10</CornerRadius>
+    <CornerRadius x:Key="Radius.ButtonSmall">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Pill">999</CornerRadius>
+
+    <Thickness x:Key="Padding.Card">16</Thickness>
+    <Thickness x:Key="Padding.Page">24,20,24,24</Thickness>
+
+    <!-- ============================================================
+         ТЕНИ
+         ============================================================ -->
+
+    <DropShadowEffect x:Key="Shadow.Card" x:Shared="False" BlurRadius="24" ShadowDepth="6" Direction="270"
+                      Opacity="0.38" Color="#08040F" RenderingBias="Performance" />
+
+    <DropShadowEffect x:Key="Shadow.Panel" x:Shared="False" BlurRadius="40" ShadowDepth="12" Direction="270"
+                      Opacity="0.55" Color="#050310" RenderingBias="Performance" />
+
+    <!-- ============================================================
+         ТИПОГРАФИКА
+         ============================================================ -->
+
+    <FontFamily x:Key="Font.UI">Segoe UI Variable Text, Segoe UI, Verdana</FontFamily>
+    <FontFamily x:Key="Font.Display">Segoe UI Variable Display, Segoe UI, Verdana</FontFamily>
+    <FontFamily x:Key="Font.Mono">Cascadia Mono, Consolas, Courier New</FontFamily>
+    <FontFamily x:Key="Font.Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <Style x:Key="Text.PageTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Primary}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+    </Style>
+
+    <Style x:Key="Text.Section" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Primary}" />
+    </Style>
+
+    <Style x:Key="Text.CardTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.UI}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Primary}" />
+    </Style>
+
+    <Style x:Key="Text.Overline" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.UI}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Muted}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    </Style>
+
+    <Style x:Key="Text.Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.UI}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Primary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="Text.BodySecondary" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.UI}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Secondary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="Text.Caption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.UI}" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Muted}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    </Style>
+
+    <Style x:Key="Text.Metric" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Primary}" />
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+    </Style>
+
+    <Style x:Key="Text.MetricSmall" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Primary}" />
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+    </Style>
+
+    <Style x:Key="Text.Mono" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Mono}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Secondary}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    </Style>
+
+    <Style x:Key="Text.Glyph" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Icons}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text.Secondary}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+
+</ResourceDictionary>

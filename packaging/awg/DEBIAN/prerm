@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+systemctl stop honest-approuter-awg >/dev/null 2>&1 || true
+systemctl disable honest-approuter-awg >/dev/null 2>&1 || true
+exit 0

@@ -1,0 +1,13 @@
+<Project>
+  <!-- Единый источник версии: файл VERSION в корне репозитория. -->
+  <PropertyGroup>
+    <HonestVersionRaw>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION').Trim())</HonestVersionRaw>
+    <HonestVersionNumeric>$([System.Text.RegularExpressions.Regex]::Match('$(HonestVersionRaw)', '^\d+\.\d+\.\d+').Value)</HonestVersionNumeric>
+    <Version>$(HonestVersionNumeric)</Version>
+    <AssemblyVersion>$(HonestVersionNumeric).0</AssemblyVersion>
+    <FileVersion>$(HonestVersionNumeric).0</FileVersion>
+    <InformationalVersion>$(HonestVersionRaw)</InformationalVersion>
+    <Company>HONEST VPN</Company>
+    <Product>HONEST AppRouter</Product>
+  </PropertyGroup>
+</Project>

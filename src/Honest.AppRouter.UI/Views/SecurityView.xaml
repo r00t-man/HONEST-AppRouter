@@ -1,0 +1,100 @@
+<UserControl x:Class="Honest.AppRouter.UI.Views.SecurityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Honest.AppRouter.UI.Controls"
+             Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,16,18,24">
+
+            <TextBlock Text="Безопасность" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+
+            <WrapPanel>
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Kill Switch (fail-closed)" Style="{StaticResource Text.CardTitle}" />
+                            <controls:StatusBadge Grid.Column="1" Text="{Binding SystemPage.KillSwitchStateText}"
+                                                  Tone="{Binding SystemPage.KillSwitchTone}" />
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource Text.Caption}" Margin="0,10,0,0" TextWrapping="Wrap"
+                                   Text="Реализован на правилах исходящего трафика Windows Firewall. Блокирующие правила имеют приоритет над разрешающими, поэтому схема «разрешить loopback + запретить всё» невозможна: для приложения создаются запреты на весь IPv4 кроме 127.0.0.0/8 и на весь IPv6." />
+
+                        <TextBlock Text="{Binding SystemPage.KillSwitchDetail}" Style="{StaticResource Text.Caption}"
+                                   Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Brush.Text.Secondary}" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="Включить блокировку" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding SystemPage.EngageKillSwitchCommand}" />
+                            <Button Content="Снять правила" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                    Command="{Binding SystemPage.DisengageKillSwitchCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Хранение секретов" Style="{StaticResource Text.CardTitle}" />
+                        <TextBlock Text="{Binding SystemPage.StorageSecurity}" Style="{StaticResource Text.BodySecondary}"
+                                   Margin="0,10,0,0" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding SystemPage.RuntimeSecurity}" Style="{StaticResource Text.Caption}"
+                                   Margin="0,6,0,0" TextWrapping="Wrap" />
+                        <Rectangle Style="{StaticResource Divider}" Margin="0,12" />
+                        <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap"
+                                   Text="UUID, публичные ключи REALITY и URL подписок не попадают в журналы и отчёты. Временные конфигурации Xray удаляются при остановке ядра." />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Политика локальных прокси" Style="{StaticResource Text.CardTitle}" />
+                            <controls:StatusBadge Grid.Column="1" Text="{Binding SystemPage.LoopbackPolicy}"
+                                                  Tone="{Binding SystemPage.LoopbackTone}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="DIRECT-fallback для неизвестных маршрутов"
+                                       Style="{StaticResource Text.BodySecondary}" TextWrapping="Wrap" />
+                            <controls:StatusBadge Grid.Column="1" Text="{Binding SystemPage.DirectFallbackPolicy}"
+                                                  Tone="{Binding SystemPage.DirectFallbackTone}" VerticalAlignment="Center" />
+                        </Grid>
+                        <TextBlock Style="{StaticResource Text.Caption}" Margin="0,10,0,0" TextWrapping="Wrap"
+                                   Text="Свои сетевые компоненты (xray.exe, ProxyBridge, AppRouter) исключены из перехвата — это защита от петель маршрутизации." />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Width="440" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Окружение" Style="{StaticResource Text.CardTitle}" />
+                        <Border Style="{StaticResource CardInner}" Margin="0,10,0,0">
+                            <TextBlock Text="{Binding SystemPage.EnvironmentSummary}" Style="{StaticResource Text.Mono}"
+                                       FontSize="11" TextWrapping="Wrap" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,14,0">
+                <StackPanel>
+                    <TextBlock Text="Ограничения, зафиксированные осознанно" Style="{StaticResource Text.CardTitle}" />
+                    <TextBlock Style="{StaticResource Text.BodySecondary}" Margin="0,10,0,0" TextWrapping="Wrap"
+                               Text="• ProxyBridge проксирует TCP и UDP только на SOCKS5; для HTTP-прокси UDP уходит напрямую — предупреждение выводится в интерфейсе.&#x0a;• ProxyBridge не проксирует IPv6-назначения: при активном IPv6 возможен обход туннеля по IPv6.&#x0a;• Домены в правилах ProxyBridge определяются по открытым DNS-запросам приложения; при DoH/DoT классификация недоступна.&#x0a;• TLS не расшифровывается, MITM и подмена сертификатов не используются, трафик не собирается.&#x0a;• Телеметрия отсутствует: приложение не отправляет данные на сторонние сервисы, кроме запроса внешнего IP по указанному вами адресу." />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

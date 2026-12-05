@@ -1,0 +1,18 @@
+[Unit]
+Description=HONEST AppRouter Linux Edition (VPN router daemon)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/har daemon
+Restart=on-failure
+RestartSec=3
+# Остановка по prerm/disable приходит как SIGTERM: это штатное завершение.
+SuccessExitStatus=143
+Environment=HAR_STATE=/etc/honest-approuter/state.json
+User=root
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

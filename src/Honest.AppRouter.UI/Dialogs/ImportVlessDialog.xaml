@@ -1,0 +1,51 @@
+<Window x:Class="Honest.AppRouter.UI.Dialogs.ImportVlessDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Импорт VLESS"
+        Width="640" Height="480"
+        MinWidth="520" MinHeight="380"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Brush.Window.Background}"
+        FontFamily="{StaticResource Font.UI}"
+        Foreground="{StaticResource Brush.Text.Primary}">
+
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Вставьте одну или несколько ссылок vless://" Style="{StaticResource Text.Section}" />
+
+        <TextBlock Grid.Row="1" Margin="0,6,0,12" Style="{StaticResource Text.Caption}"
+                   Text="Поддерживаются VLESS + TCP/TLS/REALITY/XHTTP/WS/gRPC. Неизвестные параметры сохраняются. Ссылки из буфера обмена подставляются автоматически." />
+
+        <TextBox x:Name="LinksBox" Grid.Row="2" Style="{StaticResource InputMultiline}"
+                 VerticalScrollBarVisibility="Auto" AcceptsReturn="True"
+                 TextChanged="OnLinksChanged" />
+
+        <Grid Grid.Row="3" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ToggleButton x:Name="CreateProxiesToggle" Grid.Column="0" Style="{StaticResource Switch}"
+                          IsChecked="True" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock Text="Создать локальные прокси SOCKS5 и HTTP" Style="{StaticResource Text.Body}" />
+                <TextBlock Text="Порты выбираются автоматически и не пересекаются с занятыми"
+                           Style="{StaticResource Text.Caption}" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="Отмена" Style="{StaticResource GhostButton}" Width="96" Click="OnCancel" />
+            <Button x:Name="ImportButton" Content="Импортировать" Style="{StaticResource PrimaryButton}"
+                    Width="150" Margin="10,0,0,0" Click="OnImport" IsDefault="True" IsEnabled="False" />
+        </StackPanel>
+    </Grid>
+</Window>

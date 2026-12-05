@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+# Пакет НЕ удаляет данные приложения и чужие компоненты.
+# Состояние (/etc/honest-approuter), секреты и AWG-модуль сохраняются всегда;
+# удаление пользовательских данных — только при purge с HONEST_PURGE_DATA=1.
+case "$1" in
+  remove|upgrade|failed-upgrade|deconfigure)
+    systemctl disable honest-approuter >/dev/null 2>&1 || true
+    systemctl daemon-reload || true
+    ;;
+  purge)
+    systemctl disable honest-approuter >/dev/null 2>&1 || true
+    systemctl daemon-reload || true
+    rm -rf /var/lib/honest-approuter /var/log/honest-approuter /run/honest-approuter
+    if [ "${HONEST_PURGE_DATA:-0}" = "1" ]; then
+      rm -rf /etc/honest-approuter
+      rm -rf /opt/honest-approuter/awg
+      echo "Данные приложения удалены (HONEST_PURGE_DATA=1)."
+    else
+      echo "Данные сохранены: /etc/honest-approuter (состояние, секреты)."
+      echo "Удалить полностью: HONEST_PURGE_DATA=1 dpkg --purge honest-approuter"
+    fi
+    ;;
+esac
+exit 0

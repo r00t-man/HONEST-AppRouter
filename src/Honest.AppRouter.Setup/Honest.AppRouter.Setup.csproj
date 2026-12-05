@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Honest.AppRouter.Setup</RootNamespace>
+    <AssemblyName>HONEST-AppRouter-Setup</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\icons\app.ico</ApplicationIcon>
+    <FileVersion>0.2.0.0</FileVersion>
+    <AssemblyVersion>0.2.0.0</AssemblyVersion>
+    <Company>HONEST VPN</Company>
+    <Product>HONEST AppRouter</Product>
+    <AssemblyTitle>HONEST Cyber Installer</AssemblyTitle>
+    <Description>HONEST AppRouter — фирменный установщик (Cyberpunk Network Operations Center)</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Ядро установки (Inno Setup) встраивается в EXE; извлекается во временный каталог при запуске. -->
+    <EmbeddedResource Include="..\..\installer\payload\setup-core.exe" LogicalName="setup-core.exe" Condition="Exists('..\..\installer\payload\setup-core.exe')" />
+    <!-- Оригинальный логотип (не обрезанный), прозрачность сохраняется -->
+    <Resource Include="..\..\assets\branding\honest-logo-mark.png" LogicalName="honest-logo-mark.png" />
+    <Resource Include="..\..\assets\branding\honest-logo-full.png" LogicalName="honest-logo-full.png" />
+    <EmbeddedResource Include="..\..\installer\assets\EULA.txt" LogicalName="EULA.txt" />
+    <Resource Include="..\..\installer\assets\scene-left.png" LogicalName="scene-left.png" />
+  </ItemGroup>
+
+</Project>

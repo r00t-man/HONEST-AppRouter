@@ -1,0 +1,344 @@
+<UserControl x:Class="Honest.AppRouter.UI.Views.ProfilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Honest.AppRouter.UI.Controls"
+             Background="Transparent">
+
+    <Grid Margin="24,16,18,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Панель действий -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" Style="{StaticResource Text.Caption}"
+                       Text="{Binding ProfilesPage.EmptyStateText}" TextWrapping="Wrap" MaxWidth="420" />
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Импорт VLESS" Style="{StaticResource PrimaryButton}" Command="{Binding ImportVlessCommand}" />
+                <Button Content="Из файла" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                        Command="{Binding ImportFromFileCommand}" />
+                <Button Content="Запустить все" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                        Command="{Binding ProfilesPage.StartAllCommand}" />
+                <Button Content="Остановить все" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                        Command="{Binding ProfilesPage.StopAllCommand}" />
+                <Button Content="Проверить все" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0"
+                        Command="{Binding ProfilesPage.TestAllCommand}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Прогресс проверки -->
+        <Grid Grid.Row="1" Margin="0,0,0,8"
+              Visibility="{Binding ProfilesPage.IsTesting, Converter={StaticResource BoolToVis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="&#xE895;" FontFamily="{StaticResource Font.Icons}" FontSize="13"
+                       Foreground="{StaticResource Brush.Accent.Cyan}" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBlock Grid.Column="1" Text="{Binding ProfilesPage.ProgressText}" Style="{StaticResource Text.BodySecondary}"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <Button Grid.Column="2" Content="Отменить" Style="{StaticResource GhostButton}" Height="24"
+                    Command="{Binding ProfilesPage.CancelTestsCommand}" />
+        </Grid>
+
+        <Rectangle Grid.Row="2" Style="{StaticResource Divider}" Margin="0,0,0,12" />
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="380" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Список профилей -->
+            <Border Grid.Column="0" Style="{StaticResource CardFlat}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Padding="14,10" BorderBrush="{StaticResource Brush.Stroke.Subtle}"
+                            BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Профили" Style="{StaticResource Text.CardTitle}" />
+                            <TextBlock Grid.Column="1" Text="{Binding ProfilesPage.Items.Count, StringFormat=всего {0}}"
+                                       Style="{StaticResource Text.Caption}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <ListBox Grid.Row="1" ItemsSource="{Binding ProfilesPage.Items}"
+                             SelectedItem="{Binding ProfilesPage.Selected, Mode=TwoWay}"
+                             Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             VirtualizingPanel.IsVirtualizing="True">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="6,2" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="ToolTip" Value="{Binding Name}" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Bd" CornerRadius="10" Padding="10,8" Background="Transparent">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource Brush.Fill.Subtle}" />
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource Brush.Nav.Active}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Width="26" Height="20" CornerRadius="6"
+                                            Background="{StaticResource Brush.Tint.Lavender}" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding CountryChip}" FontSize="10" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource Brush.Lavender}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="8,0,6,0">
+                                        <TextBlock Text="{Binding DisplayName}" Style="{StaticResource Text.Body}"
+                                                   FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding ProtocolLabel}" Style="{StaticResource Text.Caption}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <controls:StatusBadge Text="{Binding LatencyText}" Tone="{Binding ReachabilityTone}"
+                                                              ShowDot="False" HorizontalAlignment="Right" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- Детали выбранного профиля -->
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Style="{StaticResource Text.Caption}" Text="Выберите профиль слева"
+                               Visibility="{Binding ProfilesPage.HasSelection, Converter={StaticResource InverseBoolToVis}}" />
+
+                    <ScrollViewer Grid.Row="0" Grid.RowSpan="2" VerticalScrollBarVisibility="Auto"
+                                  Visibility="{Binding ProfilesPage.HasSelection, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <!-- Заголовок -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="42" Height="42" CornerRadius="12"
+                                        Background="{StaticResource Brush.Tint.Brand}" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding ProfilesPage.Selected.CountryChip}" FontSize="14"
+                                               FontWeight="Bold" Foreground="{StaticResource Brush.Lavender}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" Margin="12,0,12,0">
+                                    <TextBlock Text="{Binding ProfilesPage.Selected.DisplayName}"
+                                               ToolTip="{Binding ProfilesPage.Selected.Name}"
+                                               Style="{StaticResource Text.Section}" FontSize="18" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding ProfilesPage.Selected.Endpoint}" Style="{StaticResource Text.Mono}"
+                                               Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding ProfilesPage.Selected.ProtocolLabel}" Style="{StaticResource Text.Caption}"
+                                               Margin="0,2,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                                    <controls:StatusBadge Text="{Binding ProfilesPage.SelectedTunnelText}"
+                                                          Tone="{Binding ProfilesPage.SelectedTunnelTone}"
+                                                          HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding ProfilesPage.SelectedFreshnessText}" Style="{StaticResource Text.Caption}"
+                                               HorizontalAlignment="Right" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Кнопки управления профилем -->
+                            <WrapPanel Margin="0,14,0,0">
+                                <Button Content="Проверить" Style="{StaticResource PrimaryButton}" MinWidth="110"
+                                        Command="{Binding ProfilesPage.TestCommand}" Margin="0,0,8,0" />
+                                <Button Content="Запустить" Style="{StaticResource SecondaryButton}" MinWidth="104"
+                                        Command="{Binding ProfilesPage.StartProfileCommand}"
+                                        CommandParameter="{Binding ProfilesPage.Selected}" Margin="0,0,8,0" />
+                                <Button Content="Остановить" Style="{StaticResource SecondaryButton}" MinWidth="104"
+                                        Command="{Binding ProfilesPage.StopProfileCommand}"
+                                        CommandParameter="{Binding ProfilesPage.Selected}" Margin="0,0,8,0" />
+                                <Button Content="Перезапустить" Style="{StaticResource GhostButton}" MinWidth="116"
+                                        Command="{Binding ProfilesPage.RestartProfileCommand}"
+                                        CommandParameter="{Binding ProfilesPage.Selected}" />
+                            </WrapPanel>
+
+                            <Rectangle Style="{StaticResource Divider}" Margin="0,14" />
+
+                            <!-- Метрики -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardInner}" Margin="0,0,8,8">
+                                    <StackPanel>
+                                        <TextBlock Text="TCP connect" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Text="{Binding ProfilesPage.SelectedTcpText}" Style="{StaticResource Text.MetricSmall}"
+                                                   FontSize="20" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardInner}" Margin="0,0,8,8">
+                                    <StackPanel>
+                                        <TextBlock Text="HTTPS через VPN" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Text="{Binding ProfilesPage.SelectedHttpsText}" Style="{StaticResource Text.MetricSmall}"
+                                                   FontSize="20" Foreground="{StaticResource Brush.Accent.Cyan}" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource CardInner}" Margin="0,0,8,8">
+                                    <StackPanel>
+                                        <TextBlock Text="TTFB" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Text="{Binding ProfilesPage.SelectedTtfbText}" Style="{StaticResource Text.MetricSmall}"
+                                                   FontSize="20" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource CardInner}" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Трафик профиля" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Text="{Binding ProfilesPage.SelectedTrafficText}" Style="{StaticResource Text.Body}"
+                                                   FontFamily="{StaticResource Font.Mono}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource CardInner}" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Внешний IP · страна выхода" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Text="{Binding ProfilesPage.SelectedExternalIpText}" Style="{StaticResource Text.Mono}"
+                                                   Margin="0,5,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource CardInner}" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="DNS" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Text="{Binding ProfilesPage.SelectedDnsText}" Style="{StaticResource Text.Caption}"
+                                                   Margin="0,6,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource CardInner}">
+                                    <StackPanel>
+                                        <TextBlock Text="Локальные прокси" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Text="{Binding ProfilesPage.SelectedEndpoints}" Style="{StaticResource Text.Caption}"
+                                                   Margin="0,6,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- История проверок -->
+                            <Border Style="{StaticResource CardInner}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="История HTTPS-проверок" Style="{StaticResource Text.Overline}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding ProfilesPage.Selected.HttpsStatsText}"
+                                                   Style="{StaticResource Text.Caption}" />
+                                    </Grid>
+                                    <controls:TrafficChart Height="88" Margin="0,8,0,0"
+                                                           DownValues="{Binding ProfilesPage.SelectedHistory}"
+                                                           EmptyText="Нет истории проверок" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Диагностика -->
+                            <Border Style="{StaticResource CardInner}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Подробности последней проверки" Style="{StaticResource Text.Overline}" />
+                                    <TextBlock Text="{Binding ProfilesPage.SelectedDiagnostics}" Style="{StaticResource Text.Mono}"
+                                               FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                    <TextBlock Text="{Binding ProfilesPage.Selected.LastError}" Style="{StaticResource Text.Caption}"
+                                               Foreground="{StaticResource Brush.State.Error}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <Rectangle Style="{StaticResource Divider}" Margin="0,14" />
+
+                            <TextBlock Text="UUID (скрыт) и параметры" Style="{StaticResource Text.Overline}" />
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding ProfilesPage.SelectedMaskedUuid}" Style="{StaticResource Text.Mono}" />
+                                <TextBlock Grid.Column="1" Text="{Binding ProfilesPage.Selected.ServerName}" Style="{StaticResource Text.Mono}" />
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,14,0,0"
+                                Visibility="{Binding ProfilesPage.HasSelection, Converter={StaticResource BoolToVis}}">
+                        <Button Content="Создать прокси" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ProfilesPage.AddProxiesCommand}" />
+                        <Button Content="Копировать ссылку" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                                Command="{Binding ProfilesPage.ExportCommand}" />
+                        <Button Content="Дублировать" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                                Command="{Binding ProfilesPage.DuplicateCommand}" />
+                        <Button Content="Удалить" Style="{StaticResource DangerButton}" Margin="8,0,0,0"
+                                Command="{Binding ProfilesPage.RemoveCommand}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

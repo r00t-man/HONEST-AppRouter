@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+if ! getent group honest-approuter >/dev/null 2>&1; then
+  addgroup --system honest-approuter >/dev/null 2>&1 || true
+fi
+
+install -d -m 0770 -o root -g honest-approuter /etc/honest-approuter
+install -d -m 0700 -o root -g honest-approuter /etc/honest-approuter/secrets
+
+systemctl daemon-reload || true
+systemctl enable honest-approuter >/dev/null 2>&1 || true
+
+cat <<'TXT'
+
+HONEST AppRouter установлен (базовый пакет, VLESS).
+  Запуск:      sudo systemctl start honest-approuter
+  Интерфейс:   sudo har tui
+  Профили:     har profiles list
+
+AmneziaWG НЕ установлен: он поставляется отдельным пакетом
+honest-approuter-awg-engine и не является зависимостью.
+TXT
+
+exit 0

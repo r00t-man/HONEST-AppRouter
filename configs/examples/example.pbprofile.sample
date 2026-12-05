@@ -1,0 +1,84 @@
+{
+  "Version": "1.0",
+  "IsTrafficLoggingEnabled": true,
+  "ProxyConfigs": [
+    {
+      "Id": 1,
+      "Type": "socks5",
+      "Host": "127.0.0.1",
+      "Port": "10801",
+      "Username": "",
+      "Password": ""
+    },
+    {
+      "Id": 2,
+      "Type": "http",
+      "Host": "127.0.0.1",
+      "Port": "11801",
+      "Username": "",
+      "Password": ""
+    }
+  ],
+  "ProxyRules": [
+    {
+      "ProcessName": "xray.exe",
+      "TargetHosts": "*",
+      "TargetPorts": "*",
+      "Protocol": "BOTH",
+      "Action": "DIRECT",
+      "IsEnabled": true,
+      "LocalhostViaProxy": false,
+      "ProxyConfigId": 0
+    },
+    {
+      "ProcessName": "ProxyBridge_CLI.exe",
+      "TargetHosts": "*",
+      "TargetPorts": "*",
+      "Protocol": "BOTH",
+      "Action": "DIRECT",
+      "IsEnabled": true,
+      "LocalhostViaProxy": false,
+      "ProxyConfigId": 0
+    },
+    {
+      "ProcessName": "Honest.AppRouter.exe",
+      "TargetHosts": "*",
+      "TargetPorts": "*",
+      "Protocol": "BOTH",
+      "Action": "DIRECT",
+      "IsEnabled": true,
+      "LocalhostViaProxy": false,
+      "ProxyConfigId": 0
+    },
+    {
+      "ProcessName": "Telegram.exe",
+      "TargetHosts": "*",
+      "TargetPorts": "*",
+      "Protocol": "BOTH",
+      "Action": "PROXY",
+      "IsEnabled": true,
+      "LocalhostViaProxy": false,
+      "ProxyConfigId": 1
+    },
+    {
+      "ProcessName": "chrome.exe",
+      "TargetHosts": "*",
+      "TargetPorts": "*",
+      "Protocol": "TCP",
+      "Action": "DIRECT",
+      "IsEnabled": true,
+      "LocalhostViaProxy": false,
+      "ProxyConfigId": 0
+    },
+    {
+      "ProcessName": "discord.exe",
+      "TargetHosts": "*.discord.com; discord.gg",
+      "TargetPorts": "443",
+      "Protocol": "TCP",
+      "Action": "PROXY",
+      "IsEnabled": true,
+      "LocalhostViaProxy": false,
+      "ProxyConfigId": 2
+    }
+  ]
+}

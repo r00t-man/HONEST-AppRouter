@@ -1,0 +1,15 @@
+Package: honest-approuter-awg-engine
+Version: @VERSION@
+Section: net
+Priority: optional
+Architecture: amd64
+Maintainer: HONEST VPN <dev@honest.vpn>
+Depends: honest-approuter (= @VERSION@), systemd
+Installed-Size: 70000
+Description: AmneziaWG engine (mihomo) for HONEST AppRouter
+ Optional protocol module: AmneziaWG 1.0-3.1 through the mihomo userspace
+ engine. Installed disabled by default; enable explicitly with
+ `har awg enable`.
+ .
+ Contains mihomo (GPL-3.0). See /usr/share/doc/honest-approuter-awg-engine/
+ for license text, source location and build instructions.

@@ -1,0 +1,39 @@
+[Unit]
+Description=HONEST AppRouter — AmneziaWG Network Engine (mihomo)
+Documentation=https://github.com/MetaCubeX/mihomo
+After=network-online.target honest-approuter.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Mihomo обслуживает только локальные SOCKS5/HTTP для AWG-профилей.
+# Привилегии не требуются: порты >1024, bind на loopback.
+User=honest-awg
+Group=honest-awg
+ExecStart=/opt/honest-approuter/awg/mihomo -f /run/honest-approuter/awg-engine.yaml
+Restart=on-failure
+RestartSec=3
+StartLimitBurst=3
+StartLimitIntervalSec=60
+
+# Журнал в journald
+StandardOutput=journal
+StandardError=journal
+
+# Ограничения: без сети-админки, без доступа к домашним каталогам, только чтение конфигурации
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadOnlyPaths=/run/honest-approuter
+ReadWritePaths=/run/honest-approuter
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

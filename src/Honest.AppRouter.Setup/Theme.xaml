@@ -1,0 +1,203 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Палитра HONEST Cyber -->
+    <Color x:Key="C.Bg">#FF10101F</Color>
+    <Color x:Key="C.Indigo">#FF15152D</Color>
+    <Color x:Key="C.Panel">#FF252343</Color>
+    <Color x:Key="C.Panel2">#FF302B55</Color>
+    <Color x:Key="C.Violet">#FF51419A</Color>
+    <Color x:Key="C.VioletLight">#FF8873DA</Color>
+    <Color x:Key="C.Lavender">#FFB8B4F4</Color>
+    <Color x:Key="C.NeonViolet">#FFA855F7</Color>
+    <Color x:Key="C.NeonCyan">#FF00D9FF</Color>
+    <Color x:Key="C.NeonMagenta">#FFFF36AD</Color>
+    <Color x:Key="C.Gold">#FFFFAD19</Color>
+    <Color x:Key="C.Text">#FFF5F4FF</Color>
+    <Color x:Key="C.TextDim">#FFAAA6C8</Color>
+    <Color x:Key="C.Success">#FF32D583</Color>
+    <Color x:Key="C.Error">#FFFF5277</Color>
+
+    <SolidColorBrush x:Key="B.Bg" Color="{StaticResource C.Bg}" />
+    <SolidColorBrush x:Key="B.Indigo" Color="{StaticResource C.Indigo}" />
+    <SolidColorBrush x:Key="B.Panel" Color="{StaticResource C.Panel}" />
+    <SolidColorBrush x:Key="B.Panel2" Color="{StaticResource C.Panel2}" />
+    <SolidColorBrush x:Key="B.Violet" Color="{StaticResource C.Violet}" />
+    <SolidColorBrush x:Key="B.VioletLight" Color="{StaticResource C.VioletLight}" />
+    <SolidColorBrush x:Key="B.Lavender" Color="{StaticResource C.Lavender}" />
+    <SolidColorBrush x:Key="B.NeonViolet" Color="{StaticResource C.NeonViolet}" />
+    <SolidColorBrush x:Key="B.NeonCyan" Color="{StaticResource C.NeonCyan}" />
+    <SolidColorBrush x:Key="B.NeonMagenta" Color="{StaticResource C.NeonMagenta}" />
+    <SolidColorBrush x:Key="B.Gold" Color="{StaticResource C.Gold}" />
+    <SolidColorBrush x:Key="B.Text" Color="{StaticResource C.Text}" />
+    <SolidColorBrush x:Key="B.TextDim" Color="{StaticResource C.TextDim}" />
+    <SolidColorBrush x:Key="B.Success" Color="{StaticResource C.Success}" />
+    <SolidColorBrush x:Key="B.Error" Color="{StaticResource C.Error}" />
+
+    <LinearGradientBrush x:Key="B.AccentGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{StaticResource C.Violet}" Offset="0" />
+        <GradientStop Color="{StaticResource C.NeonViolet}" Offset="0.55" />
+        <GradientStop Color="{StaticResource C.NeonMagenta}" Offset="1" />
+    </LinearGradientBrush>
+
+    <FontFamily x:Key="F.Mono">Cascadia Mono, Consolas, Courier New, monospace</FontFamily>
+    <FontFamily x:Key="F.UI">Segoe UI Variable Display, Segoe UI, Arial</FontFamily>
+
+    <!-- Заголовок страницы -->
+    <Style x:Key="S.Title" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="S.Subtitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Foreground" Value="{StaticResource B.NeonCyan}" />
+        <Setter Property="Margin" Value="0,6,0,0" />
+    </Style>
+
+    <Style x:Key="S.Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="14.5" />
+        <Setter Property="Foreground" Value="{StaticResource B.TextDim}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="LineHeight" Value="23" />
+    </Style>
+
+    <Style x:Key="S.Label" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource B.Lavender}" />
+    </Style>
+
+    <!-- Основная кнопка -->
+    <Style x:Key="S.PrimaryButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="MinWidth" Value="132" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Shell" CornerRadius="8" Background="{StaticResource B.AccentGradient}" />
+                        <Border x:Name="Glow" CornerRadius="8" Opacity="0"
+                                BorderBrush="{StaticResource B.NeonViolet}" BorderThickness="1">
+                            <Border.Effect>
+                                <DropShadowEffect Color="{StaticResource C.NeonViolet}" BlurRadius="18" ShadowDepth="0" Opacity="0.9" />
+                            </Border.Effect>
+                        </Border>
+                        <Border CornerRadius="8" Margin="1.5" Background="#E615152D" x:Name="Inner" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="18,0" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Glow" Property="Opacity" Value="1" />
+                            <Setter TargetName="Inner" Property="Background" Value="#CC252343" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Inner" Property="Background" Value="#EE1B1836" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.38" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Glow" Property="Opacity" Value="1" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Второстепенная кнопка -->
+    <Style x:Key="S.GhostButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource B.Lavender}" />
+        <Setter Property="MinWidth" Value="112" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Shell" CornerRadius="8" Background="#3315152D"
+                                BorderBrush="#5551419A" BorderThickness="1" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,0" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Shell" Property="Background" Value="#55252343" />
+                            <Setter TargetName="Shell" Property="BorderBrush" Value="{StaticResource B.NeonViolet}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Поле ввода -->
+    <Style TargetType="TextBox" x:Key="S.Input">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="14.5" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="CaretBrush" Value="{StaticResource B.NeonCyan}" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border CornerRadius="7" Background="#3315152D" BorderBrush="#5551419A" BorderThickness="1">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="8,0" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Чекбокс -->
+    <Style TargetType="CheckBox" x:Key="S.Check">
+        <Setter Property="FontFamily" Value="{StaticResource F.UI}" />
+        <Setter Property="FontSize" Value="14.5" />
+        <Setter Property="Foreground" Value="{StaticResource B.Text}" />
+        <Setter Property="Margin" Value="0,7,0,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal">
+                        <Border x:Name="Box" Width="18" Height="18" CornerRadius="4"
+                                Background="#3315152D" BorderBrush="#668873DA" BorderThickness="1"
+                                VerticalAlignment="Center">
+                            <Path x:Name="Tick" Data="M 3,7 L 6,10 L 12,3" Stroke="{StaticResource B.NeonCyan}"
+                                  StrokeThickness="2" Visibility="Collapsed" Margin="1" />
+                        </Border>
+                        <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Tick" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource B.NeonViolet}" />
+                            <Setter TargetName="Box" Property="Background" Value="#55252343" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource B.NeonViolet}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

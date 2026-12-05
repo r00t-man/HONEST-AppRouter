@@ -1,0 +1,16 @@
+# Синтетические VLESS-ссылки для проверки импорта.
+# Адреса 127.0.0.1 — соединения с узлом не будет: проверяется парсер, генератор и запуск ядра.
+# UUID ниже — тестовый, не является учётными данными какого-либо сервера.
+
+vless://00000000-0000-4000-8000-000000000001@127.0.0.1:8443?encryption=none&security=tls&type=tcp&sni=localhost&alpn=h2,http/1.1&fp=chrome&flow=xtls-rprx-vision#Test%20TCP-TLS
+
+vless://00000000-0000-4000-8000-000000000001@127.0.0.1:8444?encryption=none&security=reality&type=tcp&sni=www.microsoft.com&fp=firefox&pbk=TESTKEY000000000000000000000000000000000&sid=ab12&spx=%2F&flow=xtls-rprx-vision#Test%20REALITY
+
+vless://00000000-0000-4000-8000-000000000001@127.0.0.1:8445?encryption=none&security=tls&type=xhttp&path=%2Fapi&host=cdn.localhost&mode=auto&sni=cdn.localhost#Test%20XHTTP
+
+vless://00000000-0000-4000-8000-000000000001@127.0.0.1:8446?encryption=none&security=tls&type=ws&path=%2Fws&host=ws.localhost&sni=ws.localhost#Test%20WebSocket
+
+vless://00000000-0000-4000-8000-000000000001@127.0.0.1:8447?encryption=none&security=tls&type=grpc&serviceName=testgun&sni=grpc.localhost#Test%20gRPC
+
+# Ожидаемый отказ: REALITY без pbk (парсер не должен принять).
+# vless://00000000-0000-4000-8000-000000000001@127.0.0.1:8448?security=reality&type=tcp#Broken

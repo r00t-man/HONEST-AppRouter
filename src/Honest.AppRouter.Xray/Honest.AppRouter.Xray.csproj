@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Honest.AppRouter.Xray</RootNamespace>
+    <AssemblyName>Honest.AppRouter.Xray</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Honest.AppRouter.Core\Honest.AppRouter.Core.csproj" />
+    <ProjectReference Include="..\Honest.AppRouter.Infrastructure\Honest.AppRouter.Infrastructure.csproj" />
+    <ProjectReference Include="..\Honest.AppRouter.Network\Honest.AppRouter.Network.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,83 @@
+<UserControl x:Class="Honest.AppRouter.UI.Views.DiagnosticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Honest.AppRouter.UI.Controls"
+             Background="Transparent">
+
+    <Grid Margin="24,16,18,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Диагностика системы" Style="{StaticResource Text.CardTitle}" />
+                    <TextBlock Text="{Binding SystemPage.ReportSummary}" Style="{StaticResource Text.Caption}" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Создать диагностический отчёт" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SystemPage.ExportReportCommand}" />
+                    <Button Content="Запустить проверки" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                            Command="{Binding SystemPage.RunDiagnosticsCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource CardFlat}" Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="38" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="#1B1830" CornerRadius="14,14,0,0"
+                        BorderBrush="{StaticResource Brush.Stroke.Subtle}" BorderThickness="0,0,0,1">
+                    <Grid Margin="14,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="категория" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="статус" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="проверка и детали" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding SystemPage.Checks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource Brush.Stroke.Subtle}" BorderThickness="0,0,0,1" Padding="14,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="110" />
+                                            <ColumnDefinition Width="110" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Category}" Style="{StaticResource Text.Overline}"
+                                                   VerticalAlignment="Center" Foreground="{StaticResource Brush.Text.Secondary}" />
+                                        <controls:StatusBadge Grid.Column="1" Text="{Binding StatusLabel}" Tone="{Binding Tone}"
+                                                              HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Body}" />
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Hint}" Style="{StaticResource Text.Caption}"
+                                                       Foreground="{StaticResource Brush.State.Warning}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

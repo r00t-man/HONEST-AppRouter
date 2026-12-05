@@ -1,0 +1,104 @@
+<UserControl x:Class="Honest.AppRouter.UI.Views.SubscriptionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Honest.AppRouter.UI.Controls"
+             Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,16,18,24">
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" Style="{StaticResource Text.Caption}"
+                           TextWrapping="Wrap" MaxWidth="620"
+                           Text="URL подписки хранится зашифрованным (DPAPI). При ошибке обновления сохраняется предыдущая рабочая конфигурация, привязки приложений не меняются." />
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Добавить подписку" Style="{StaticResource PrimaryButton}" Command="{Binding SubsPage.AddCommand}" />
+                    <Button Content="Обновить все" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                            Command="{Binding SubsPage.RefreshAllCommand}" />
+                </StackPanel>
+            </Grid>
+
+            <Border Style="{StaticResource CardFlat}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#1B1830" CornerRadius="14,14,0,0"
+                            BorderBrush="{StaticResource Brush.Stroke.Subtle}" BorderThickness="0,0,0,1">
+                        <Grid Margin="14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="120" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="название" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="url (маскирован)" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="узлов" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="3" Text="обновлена" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="4" Text="изменения" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="5" Text="ошибка" Style="{StaticResource Text.Overline}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding SubsPage.Items}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource Brush.Stroke.Subtle}" BorderThickness="0,0,0,1" Padding="14,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="80" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="120" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Name}" Style="{StaticResource Text.Body}"
+                                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding MaskedUrl}" Style="{StaticResource Text.Mono}"
+                                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding NodeCount}" Style="{StaticResource Text.Mono}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding LastUpdateText}" Style="{StaticResource Text.Caption}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="4" Style="{StaticResource Text.Caption}" VerticalAlignment="Center">
+                                            <Run Text="+" /><Run Text="{Binding AddedLastUpdate, Mode=OneWay}" /><Run Text=" / −" /><Run Text="{Binding RemovedLastUpdate, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <TextBlock Grid.Column="5" Text="{Binding LastError}" Style="{StaticResource Text.Caption}"
+                                                   Foreground="{StaticResource Brush.State.Error}" TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="{Binding SubsPage.EmptyStateText}" Style="{StaticResource Text.Caption}" Margin="2,10,0,0" />
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Text="Управление подписками" Style="{StaticResource Text.CardTitle}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="Обновить первую" Style="{StaticResource SecondaryButton}" Command="{Binding SubsPage.RefreshCommand}" />
+                        <Button Content="Удалить последнюю" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                                Command="{Binding SubsPage.RemoveCommand}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Text.Caption}" Margin="0,12,0,0" TextWrapping="Wrap"
+                               Text="Автообновление выполняется по расписанию из настроек (интервал в минутах). Локальные порты и идентификаторы профилей при обновлении сохраняются." />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,19 @@
+Package: honest-approuter
+Version: @VERSION@
+Section: net
+Priority: optional
+Architecture: amd64
+Maintainer: HONEST VPN <dev@honest.vpn>
+Depends: systemd, ca-certificates
+Recommends: honest-approuter-awg-engine
+Suggests: nodejs
+Installed-Size: 120000
+Description: HONEST AppRouter Linux Edition
+ One Server. Multiple VPNs. Full Control.
+ .
+ CLI и TUI для маршрутизации отдельных приложений через VLESS (Xray):
+ локальные SOCKS5/HTTP-прокси, проверка реального туннеля, маршрут APT,
+ запуск команд через выбранный профиль, systemd-демон.
+ .
+ AmneziaWG поставляется отдельным необязательным пакетом
+ honest-approuter-awg-engine и по умолчанию не устанавливается.
