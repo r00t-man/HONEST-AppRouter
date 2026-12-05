@@ -34,44 +34,146 @@
 
 ---
 
-## Быстрый старт (Linux)
+## Установка на Linux
 
-Установка последнего опубликованного пакета без клонирования репозитория:
+### Требования
+
+- Ubuntu 24.04 или совместимая система Debian с `systemd`;
+- процессор `amd64`/`x86_64`;
+- доступ `root` через `sudo`;
+- установленный `curl` и доступ к GitHub Releases по HTTPS.
+
+Пакет устанавливает самодостаточный `har`, закреплённую версию Xray и
+`honest-approuter.service`. Устанавливать .NET Runtime на сервер отдельно не нужно.
+
+### Рекомендуемый способ: без клонирования репозитория
+
+Если хотите сначала просмотреть установщик:
+
+```bash
+curl -fsSLo install-honest-approuter.sh \
+  https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh
+less install-honest-approuter.sh
+sudo bash install-honest-approuter.sh
+rm install-honest-approuter.sh
+```
+
+Одной командой:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh | sudo bash
 ```
 
-Опциональный AWG-модуль можно установить явно (после установки он остаётся выключенным):
+Скрипт предпочитает пакет из тега `v0.3.0-alpha.dev`, а до публикации assets
+релиза использует тот же пакет из каталога `release/` ветки `main`. В обоих
+случаях он сверяет файл по `SHA256SUMS.txt`, устанавливает зависимости через APT,
+включает основную службу и проверяет, что она запустилась.
+
+### Опциональный модуль AmneziaWG
+
+Модуль AWG устанавливается только по явному запросу:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh | sudo bash -s -- --with-awg
+curl -fsSL https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh \
+  | sudo bash -s -- --with-awg
 ```
 
-Локальная установка из полного клона:
+После установки модуль остаётся **выключенным**. Включайте его только после
+добавления и проверки собственного AWG-профиля:
 
 ```bash
-sudo apt install ./release/honest-approuter_0.3.0~alpha.dev_amd64.deb
-sudo systemctl enable --now honest-approuter
+har module list
+sudo har awg enable
+```
+
+### Установка из полного клона
+
+Этот способ удобен разработчикам и тем, кто хочет получить исходники вместе с
+готовыми пакетами:
+
+```bash
+git clone https://github.com/r00t-man/HONEST-AppRouter.git
+cd HONEST-AppRouter/release
+sha256sum --check SHA256SUMS.txt
+sudo apt install ./honest-approuter_0.3.0~alpha.dev_amd64.deb
+sudo systemctl enable --now honest-approuter.service
+```
+
+Опциональный AWG-пакет из того же клона:
+
+```bash
+sudo apt install ./honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
+```
+
+### Первый запуск и проверка
+
+```bash
+har --version
+systemctl is-active honest-approuter.service
+sudo har status
 sudo har tui
 ```
 
-AmneziaWG ставится отдельно и **не включается автоматически**:
+В TUI откройте раздел импорта, вставьте собственную VLESS-ссылку или URL
+подписки и выберите профиль. Ввод секретной ссылки скрывается. Не публикуйте её
+в issue, скриншоте или журнале терминала.
+
+Запуск отдельной команды через выбранный профиль:
 
 ```bash
-sudo apt install ./release/honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
-sudo har awg enable      # только по вашему явному действию
+sudo har run --via "<имя профиля>" --mode namespace -- curl https://api.ipify.org
 ```
 
-Проверка:
+Режим `namespace` изолирует только явно запущенную команду. AppRouter не включает
+глобальный перехват трафика сервера и не должен менять маршрутизацию Docker или
+Remnawave. Для приложений, которые умеют работать через переменные прокси, можно
+явно выбрать `--mode env`.
+
+### Обновление
+
+Повторно запустите ту же команду установки. APT заменит файлы программы, а
+профили, правила и секреты в `/etc/honest-approuter` и состояние в
+`/var/lib/honest-approuter` сохранятся. Перед важным обновлением используйте
+[инструкцию по резервному копированию](docs/linux/BACKUP-RESTORE.md).
+
+### Диагностика
 
 ```bash
-har status
-har profiles list
-sudo har run --via "<профиль>" -- curl https://api.ipify.org
+sudo systemctl status honest-approuter.service --no-pager
+sudo journalctl -u honest-approuter.service -n 100 --no-pager
+sudo har status
+sudo har doctor
 ```
 
-Windows: установщик в `release/` (Cyber Installer) или портативная сборка.
+Для полного TUI нужно окно не меньше `64×16`. Подробные команды и сочетания
+клавиш приведены в [руководстве TUI](docs/linux/TUI-GUIDE.md), типовые проблемы —
+в [TROUBLESHOOTING.md](docs/linux/TROUBLESHOOTING.md).
+
+### Удаление
+
+Обычное удаление сохраняет пользовательские данные:
+
+```bash
+sudo apt remove honest-approuter honest-approuter-awg-engine
+```
+
+Полное удаление состояния выполняйте только после резервной копии:
+
+```bash
+sudo env HONEST_PURGE_DATA=1 dpkg --purge honest-approuter
+```
+
+## Установка на Windows
+
+Готовый установщик публикуется среди файлов GitHub Release. Скачайте `.exe` и
+сверьте SHA-256 с контрольной суммой в описании релиза. Сборка ранняя и может
+быть не подписана коммерческим сертификатом, поэтому Windows SmartScreen способен
+показать предупреждение.
+
+После установки запустите HONEST AppRouter обычным пользователем. Повышение прав
+запрашивается отдельно только для действий, которым оно действительно требуется,
+например для перехвата приложений через WinDivert. Не отключайте Defender,
+Firewall или UAC ради установки.
 
 ---
 

@@ -8,6 +8,7 @@ readonly PACKAGE_VERSION="${VERSION/-/~}"
 readonly MAIN_PACKAGE="honest-approuter_${PACKAGE_VERSION}_amd64.deb"
 readonly AWG_PACKAGE="honest-approuter-awg-engine_${PACKAGE_VERSION}_amd64.deb"
 readonly RELEASE_URL="https://github.com/${REPOSITORY}/releases/download/${TAG}"
+readonly REPOSITORY_URL="https://raw.githubusercontent.com/${REPOSITORY}/main/release"
 
 with_awg=false
 
@@ -56,8 +57,12 @@ trap cleanup EXIT
 download() {
   local name="$1"
   echo "Downloading $name from $TAG..."
-  curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-    --output "$work_dir/$name" "$RELEASE_URL/$name"
+  if ! curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
+    --output "$work_dir/$name" "$RELEASE_URL/$name"; then
+    echo "Release asset is not available; using the verified package from main/release."
+    curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
+      --output "$work_dir/$name" "$REPOSITORY_URL/$name"
+  fi
 }
 
 download SHA256SUMS.txt
