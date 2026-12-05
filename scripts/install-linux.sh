@@ -54,15 +54,48 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# GitHub заменяет "~" в именах ассетов на "."; пробуем оба варианта.
+asset_name() {
+  printf '%s' "${1//\~/.}"
+}
+
 download() {
-  local name="$1"
-  echo "Downloading $name from $TAG..."
+  local name="$1" sanitized
+  sanitized="$(asset_name "$name")"
+
+  echo "Downloading $name..."
   if ! curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-    --output "$work_dir/$name" "$RELEASE_URL/$name"; then
-    echo "Release asset is not available; using the verified package from main/release."
-    curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-      --output "$work_dir/$name" "$REPOSITORY_URL/$name"
+    --output "$work_dir/$name" "$RELEASE_URL/$sanitized"; then
+    if ! curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
+      --output "$work_dir/$name" "$RELEASE_URL/$name"; then
+      echo "Release asset is not available; using the verified package from main/release."
+      curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
+        --output "$work_dir/$name" "$REPOSITORY_URL/$name"
+    fi
   fi
+}
+
+# Сумма сверяется по таблице SHA256SUMS: имя в таблице может содержать "~",
+# а скачанный ассет — "."; сравниваем именно хеши файла.
+verify_checksum() {
+  local name="$1" sanitized expected actual
+  sanitized="$(asset_name "$name")"
+
+  expected="$(awk -v a="$name" -v b="$sanitized" '$2 == a || $2 == b { print $1; exit }' "$work_dir/SHA256SUMS.txt")"
+
+  if [ -z "$expected" ]; then
+    echo "Checksum entry for $name not found in SHA256SUMS.txt" >&2
+    exit 1
+  fi
+
+  actual="$(sha256sum "$work_dir/$name" | awk '{ print $1 }')"
+
+  if [ "$expected" != "$actual" ]; then
+    echo "Checksum mismatch for $name" >&2
+    exit 1
+  fi
+
+  echo "  verified: $name"
 }
 
 download SHA256SUMS.txt
@@ -72,13 +105,10 @@ if [[ "$with_awg" == true ]]; then
 fi
 
 echo "Verifying SHA-256 checksums..."
-(
-  cd "$work_dir"
-  grep -F "  $MAIN_PACKAGE" SHA256SUMS.txt | sha256sum --check --strict -
-  if [[ "$with_awg" == true ]]; then
-    grep -F "  $AWG_PACKAGE" SHA256SUMS.txt | sha256sum --check --strict -
-  fi
-)
+verify_checksum "$MAIN_PACKAGE"
+if [[ "$with_awg" == true ]]; then
+  verify_checksum "$AWG_PACKAGE"
+fi
 
 echo "Installing HONEST AppRouter $VERSION..."
 apt-get install -y "$work_dir/$MAIN_PACKAGE"
