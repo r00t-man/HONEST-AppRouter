@@ -1,2 +1,2 @@
 36bd7ff1053fa37ca2e6bc430c33129926661b7d8086114c5be9a37114de5547  honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
-7489ab7d77e7ab1a51650f806c64cd8958462f264794e4c8c2a211eddaa1a88a  honest-approuter_0.3.0~alpha.dev_amd64.deb
+421553200526168d5076d1f59fde9615dd2409e5ba9f7f1ca7527fc97318882a  honest-approuter_0.3.0~alpha.dev_amd64.deb
