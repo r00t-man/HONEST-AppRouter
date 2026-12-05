@@ -12,8 +12,6 @@
     <AssemblyName>HONEST-AppRouter-Setup</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\icons\app.ico</ApplicationIcon>
-    <FileVersion>0.2.0.0</FileVersion>
-    <AssemblyVersion>0.2.0.0</AssemblyVersion>
     <Company>HONEST VPN</Company>
     <Product>HONEST AppRouter</Product>
     <AssemblyTitle>HONEST Cyber Installer</AssemblyTitle>

@@ -1,4 +1,4 @@
-﻿; ============================================================================
+; ============================================================================
 ;  HONEST AppRouter — ядро установки (Inno Setup 6)
 ;
 ;  Используется двумя способами:
@@ -51,7 +51,7 @@ PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=commandline dialog
 
 OutputDir={#SourceRoot}\..
-OutputBaseFilename=HONEST-AppRouter-Core-v{#AppVersion}-x64
+OutputBaseFilename=HONEST-AppRouter-Setup-v{#AppVersion}-x64
 Compression=lzma2/ultra64
 SolidCompression=yes
 LZMAUseSeparateProcess=yes

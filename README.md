@@ -166,17 +166,37 @@ sudo env HONEST_PURGE_DATA=1 dpkg --purge honest-approuter
 
 ## Установка на Windows
 
-Готовый установщик публикуется среди файлов GitHub Release. Скачайте `.exe` и
-сверьте SHA-256 с контрольной суммой в описании релиза. Сборка ранняя и может
-быть не подписана коммерческим сертификатом, поэтому Windows SmartScreen способен
-показать предупреждение.
+Подробная инструкция: [docs/WINDOWS-INSTALL.md](docs/WINDOWS-INSTALL.md).
 
-После установки запустите HONEST AppRouter обычным пользователем. Повышение прав
-запрашивается отдельно только для действий, которым оно действительно требуется,
-например для перехвата приложений через WinDivert. Не отключайте Defender,
-Firewall или UAC ради установки.
+В GitHub Releases два файла (self-contained, .NET 8 x64 — Runtime ставить не нужно):
+
+| Файл | Что это | Размер |
+|---|---|---|
+| `HONEST-AppRouter-Setup-v0.3.0-alpha-x64.exe` | установщик Inno Setup: ярлыки, запись в «Установка и удаление программ» | ~58 МБ |
+| `HONEST-AppRouter-Portable-v0.3.0-alpha-x64.zip` | портативная сборка: распаковать и запустить `Honest.AppRouter.exe` | ~79 МБ |
+
+Проверка суммы перед запуском:
+
+```powershell
+Get-FileHash .\HONEST-AppRouter-Setup-v0.3.0-alpha-x64.exe -Algorithm SHA256
+```
+
+Ожидается `cc3e8c52cc8d6355ea4a7af3beb42ad2ed716600328c68ade25e6c92aadb90e9`
+(полный список — в `SHA256SUMS.txt` релиза).
+
+Установщик не подписан сертификатом Code Signing — SmartScreen может показать предупреждение,
+это ожидаемо для альфы. Перехват трафика по приложениям (ProxyBridge + WinDivert) требует прав
+администратора; без них приложение работает как набор локальных SOCKS5/HTTP-прокси.
+
+Сборка из исходников:
+
+```powershell
+dotnet publish src\Honest.AppRouter.UI -c Release -r win-x64 --self-contained true -o dist\windows-release\app
+powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
+```
 
 ---
+
 
 ## Безопасность
 

@@ -12,8 +12,6 @@
     <AssemblyName>Honest.AppRouter</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <FileVersion>0.2.0.0</FileVersion>
-    <AssemblyVersion>0.2.0.0</AssemblyVersion>
     <Company>HONEST VPN</Company>
     <Product>HONEST AppRouter</Product>
     <AssemblyTitle>HONEST AppRouter — Intelligent Application Routing</AssemblyTitle>
