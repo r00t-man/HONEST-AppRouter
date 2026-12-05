@@ -1,34 +1,50 @@
-Copyright (c) 2026 HONEST VPN. Все права защищены.
+HONEST AppRouter Source-Available License 1.0
 
-HONEST AppRouter — внутренний продукт экосистемы HONEST VPN.
+Copyright (c) 2026 HONEST VPN. All rights reserved except for the permissions
+expressly granted below.
 
-Настоящее программное обеспечение и сопутствующая документация предоставляются
-исключительно для использования в рамках экосистемы HONEST VPN. Распространение,
-публикация, сублицензирование и передача третьим лицам допускаются только с
-письменного разрешения правообладателя.
+1. Permission
 
-Программное обеспечение предоставляется «как есть», без каких-либо гарантий,
-явных или подразумеваемых, включая гарантии товарной пригодности и пригодности
-для конкретной цели. Правообладатель не несёт ответственности за любой ущерб,
-возникший в результате использования программного обеспечения.
+Permission is granted, free of charge, to any person obtaining a copy of HONEST
+AppRouter and its accompanying documentation (the "Software") to use, copy,
+study, modify, create derivative works from, publish, and redistribute the
+Software in source or binary form, for commercial or non-commercial purposes.
 
-Оригинальный логотип HONEST VPN (пчела, планета, неоновые орбитальные кольца)
-является собственностью HONEST VPN и используется в этом продукте без изменений.
+2. Conditions
 
-Сторонние компоненты распространяются на условиях их собственных лицензий:
-см. THIRD-PARTY-NOTICES.md. Уведомления об авторских правах сторонних
-компонентов сохранены в неизменном виде.
+Every source or binary redistribution of the Software or a derivative work must:
 
----
+- retain this license and the HONEST VPN copyright notice in the source code or
+  accompanying documentation;
+- clearly identify material modifications and must not represent a modified
+  version as an official HONEST VPN release;
+- retain applicable third-party copyright and license notices.
 
-Copyright (c) 2026 HONEST VPN. All rights reserved.
+Derivative works may be distributed under additional terms, provided those terms
+do not remove the permissions granted by this license for the portions of the
+Software covered by it.
 
-HONEST AppRouter is an internal product of the HONEST VPN ecosystem. This software
-and accompanying documentation are provided for use within the HONEST VPN ecosystem
-only. Redistribution, publication, sublicensing and transfer to third parties require
-prior written permission from the copyright holder.
+3. Names and trademarks
 
-The software is provided "as is", without warranty of any kind, express or implied.
-Third-party components are distributed under their own licenses; see
-THIRD-PARTY-NOTICES.md. Original copyright notices of third-party components are
-preserved.
+This license does not grant permission to use the HONEST VPN or HONEST AppRouter
+names, logos, visual identity, or other trademarks to advertise, endorse, or name
+a derivative product. Factual statements describing compatibility or origin are
+permitted. Forks must use a name and branding that cannot reasonably be confused
+with an official HONEST VPN product.
+
+4. Third-party components
+
+Third-party components are distributed under their own licenses. See
+THIRD-PARTY-NOTICES.md. Where a third-party license conflicts with this license,
+the third-party license controls for that component.
+
+5. No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF,
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+This is a custom source-available license and has not been approved by the Open
+Source Initiative.

@@ -6,9 +6,9 @@
 **Версия:** 0.3.0-alpha.dev · **Состояние:** ранняя альфа, часть функций не проверена на реальной сети.
 Честный список того, что работает, а что нет — в [STATUS.md](STATUS.md).
 
-> **Лицензия:** исходники открыты для просмотра, но **не** являются open source:
-> распространение и модификация ограничены, см. [LICENSE](LICENSE). Если нужна свободная
-> лицензия — это отдельное решение владельца.
+> **Лицензия:** собственная source-available лицензия, не одобренная OSI.
+> Использование, модификация, форки и распространение исходников и сборок разрешены.
+> Название, логотип и фирменный стиль HONEST не передаются; условия — в [LICENSE](LICENSE).
 
 ---
 
@@ -36,8 +36,22 @@
 
 ## Быстрый старт (Linux)
 
+Установка последнего опубликованного пакета без клонирования репозитория:
+
 ```bash
-sudo dpkg -i release/honest-approuter_0.3.0~alpha.dev_amd64.deb
+curl -fsSL https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh | sudo bash
+```
+
+Опциональный AWG-модуль можно установить явно (после установки он остаётся выключенным):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh | sudo bash -s -- --with-awg
+```
+
+Локальная установка из полного клона:
+
+```bash
+sudo apt install ./release/honest-approuter_0.3.0~alpha.dev_amd64.deb
 sudo systemctl enable --now honest-approuter
 sudo har tui
 ```
@@ -45,7 +59,7 @@ sudo har tui
 AmneziaWG ставится отдельно и **не включается автоматически**:
 
 ```bash
-sudo dpkg -i release/honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
+sudo apt install ./release/honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
 sudo har awg enable      # только по вашему явному действию
 ```
 

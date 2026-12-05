@@ -2,8 +2,17 @@
 
 ## Linux (Ubuntu 24.04, amd64)
 
+Установка из опубликованного GitHub Release без клонирования репозитория:
+
 ```bash
-sudo dpkg -i release/honest-approuter_0.3.0~alpha.dev_amd64.deb
+curl -fsSL https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh | sudo bash
+```
+
+Скрипт скачивает пакет версии `v0.3.0-alpha.dev`, сверяет SHA-256, устанавливает
+зависимости через APT и запускает основную службу. Установка из полного клона:
+
+```bash
+sudo apt install ./release/honest-approuter_0.3.0~alpha.dev_amd64.deb
 sudo systemctl enable --now honest-approuter
 har --version
 sudo har tui
@@ -13,8 +22,16 @@ sudo har tui
 
 ### Опциональный модуль AmneziaWG
 
+При установке без клонирования:
+
 ```bash
-sudo dpkg -i release/honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
+curl -fsSL https://raw.githubusercontent.com/r00t-man/HONEST-AppRouter/main/scripts/install-linux.sh | sudo bash -s -- --with-awg
+```
+
+Или из полного клона:
+
+```bash
+sudo apt install ./release/honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
 har module list                 # установлен, но выключен
 sudo har awg enable             # включение — отдельным действием
 sudo har awg disable            # выключение
