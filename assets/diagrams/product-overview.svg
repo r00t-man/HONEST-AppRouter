@@ -1,57 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
-  <title id="title">Как работает HONEST AppRouter</title>
-  <desc id="desc">Пользователь выбирает приложение или команду, AppRouter применяет правило DIRECT, BLOCK или VPN-профиль и направляет только выбранный трафик.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Пример раздельной маршрутизации HONEST AppRouter</title>
+  <desc id="desc">Telegram на Windows направлен через Эстонию, Chrome через США, Telegram-бот на Linux через Нидерланды, Codex через США. Каждый маршрут выбирается независимо.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10101F"/><stop offset=".55" stop-color="#181327"/><stop offset="1" stop-color="#15122A"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10101F"/><stop offset=".52" stop-color="#181327"/><stop offset="1" stop-color="#15122A"/></linearGradient>
     <linearGradient id="brand" x1="0" x2="1"><stop stop-color="#51419A"/><stop offset="1" stop-color="#8873DA"/></linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#08040F" flood-opacity=".55"/></filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#8873DA"/></marker>
-    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#00D9FF"/></marker>
-    <style>
-      text{font-family:"Segoe UI",Arial,sans-serif;fill:#F0EEF9}.muted{fill:#A9A2BC}.small{font-size:15px}.label{font-size:13px;font-weight:600;letter-spacing:1.5px}.title{font-size:32px;font-weight:700}.card-title{font-size:20px;font-weight:650}.mono{font-family:"Cascadia Mono",Consolas,monospace}.card{fill:#252343;stroke:#3A3563;stroke-width:1.5}.chip{fill:#302B55;stroke:#5B5397}.flow{fill:none;stroke:#8873DA;stroke-width:3;marker-end:url(#arrow)}
-    </style>
+    <radialGradient id="glow"><stop stop-color="#00D9FF" stop-opacity=".22"/><stop offset="1" stop-color="#00D9FF" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#08040F" flood-opacity=".62"/></filter>
+    <marker id="cyanArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l10 5-10 5z" fill="#00D9FF"/></marker>
+    <style>text{font-family:"Segoe UI",Arial,sans-serif;fill:#F0EEF9}.muted{fill:#A9A2BC}.eyebrow{font-size:14px;font-weight:700;letter-spacing:2px}.headline{font-size:38px;font-weight:750}.sub{font-size:17px}.card-title{font-size:21px;font-weight:700}.body{font-size:16px}.small{font-size:14px}.mono{font-family:"Cascadia Mono",Consolas,monospace}.card{fill:#252343;stroke:#3A3563;stroke-width:1.5}.route{fill:none;stroke:#00D9FF;stroke-width:4;marker-end:url(#cyanArrow)}</style>
   </defs>
-  <rect width="1200" height="675" rx="24" fill="url(#bg)"/>
-  <circle cx="1100" cy="70" r="180" fill="#51419A" opacity=".08"/><circle cx="70" cy="640" r="160" fill="#00D9FF" opacity=".035"/>
-  <text x="64" y="64" class="label" fill="#00D9FF">HONEST APPROUTER · ОБЗОР</text>
-  <text x="64" y="108" class="title">Маршрутизация только выбранного трафика</text>
-  <text x="64" y="138" class="muted small">Остальные приложения и сетевой контур сервера не затрагиваются</text>
-
-  <g filter="url(#shadow)">
-    <rect x="64" y="196" width="254" height="316" rx="18" class="card"/>
-    <rect x="371" y="196" width="366" height="316" rx="18" class="card"/>
-    <rect x="790" y="196" width="346" height="316" rx="18" class="card"/>
-  </g>
-  <text x="88" y="232" class="label" fill="#B8B4F4">1 · ВЫБОР</text>
-  <text x="88" y="266" class="card-title">Что направить</text>
-  <g transform="translate(88 295)">
-    <rect width="206" height="52" rx="12" class="chip"/><circle cx="27" cy="26" r="10" fill="#00D9FF" opacity=".8"/><text x="49" y="32" class="small">Приложение Windows</text>
-    <rect y="66" width="206" height="52" rx="12" class="chip"/><path d="M18 88l8 7-8 7m13 0h12" fill="none" stroke="#32D583" stroke-width="3" stroke-linecap="round"/><text x="49" y="98" class="small">Команда Linux</text>
-    <rect y="132" width="206" height="52" rx="12" class="chip"/><path d="M19 157h17m-12-8l-8 8 8 8" fill="none" stroke="#FFAD19" stroke-width="3" stroke-linecap="round"/><text x="49" y="164" class="small">Профиль / правило</text>
-  </g>
-
-  <path d="M318 354h43" class="flow"/>
-  <text x="395" y="232" class="label" fill="#B8B4F4">2 · РЕШЕНИЕ</text>
-  <text x="395" y="266" class="card-title">HONEST AppRouter</text>
-  <text x="395" y="296" class="muted small">единое ядро политик и профилей</text>
-  <g transform="translate(395 326)">
-    <rect width="318" height="76" rx="14" fill="url(#brand)"/>
-    <circle cx="38" cy="38" r="19" fill="#15152D" opacity=".75"/><path d="M30 38h16m-8-8v16" stroke="#F0EEF9" stroke-width="3" stroke-linecap="round"/>
-    <text x="69" y="33" font-size="17" font-weight="650">Проверяет профиль и конфиг</text><text x="69" y="56" class="small" fill="#E7E3FF">до применения и с откатом</text>
-    <rect y="92" width="318" height="56" rx="12" class="chip"/><text x="18" y="126" class="small">Xray · VLESS · локальные прокси</text>
-  </g>
-
-  <path d="M737 354h43" class="flow"/>
-  <text x="814" y="232" class="label" fill="#B8B4F4">3 · МАРШРУТ</text>
-  <text x="814" y="266" class="card-title">Результат правила</text>
-  <g transform="translate(814 295)">
-    <rect width="298" height="52" rx="12" fill="#173B38" stroke="#32D583"/><circle cx="26" cy="26" r="7" fill="#32D583"/><text x="46" y="32" class="small">DIRECT · напрямую</text>
-    <rect y="66" width="298" height="52" rx="12" fill="#3A1D32" stroke="#FF5277"/><rect x="20" y="20" width="13" height="13" rx="2" fill="#FF5277"/><text x="46" y="98" class="small">BLOCK · заблокировать</text>
-    <rect y="132" width="298" height="76" rx="12" fill="#173448" stroke="#00D9FF"/><path d="M20 171c12-24 22 24 34 0s22 24 34 0" fill="none" stroke="#00D9FF" stroke-width="3"/><text x="103" y="164" class="small">VPN-профиль</text><text x="103" y="187" class="muted small">зашифрованный туннель</text>
-  </g>
-
-  <path d="M963 512v45" fill="none" stroke="#00D9FF" stroke-width="3" marker-end="url(#arrowCyan)"/>
-  <rect x="790" y="572" width="346" height="55" rx="27.5" fill="#142F43" stroke="#00D9FF"/>
-  <text x="963" y="607" text-anchor="middle" font-size="18" font-weight="650">Интернет через выбранный маршрут</text>
-  <g transform="translate(64 567)"><rect width="626" height="60" rx="14" fill="#1E1C38" stroke="#3A3563"/><circle cx="30" cy="30" r="8" fill="#32D583"/><text x="52" y="26" class="small" font-weight="650">Принцип минимального воздействия</text><text x="52" y="47" class="muted small">нет глобального перехвата без явного выбора пользователя</text></g>
+  <rect width="1440" height="900" rx="30" fill="url(#bg)"/><circle cx="1250" cy="60" r="300" fill="#51419A" opacity=".1"/><circle cx="720" cy="520" r="360" fill="url(#glow)" opacity=".35"/>
+  <g opacity=".08" fill="none" stroke="#B8B4F4"><path d="M1230 190l32-18 32 18v36l-32 18-32-18zM1295 228l32-18 32 18v36l-32 18-32-18zM1165 228l32-18 32 18v36l-32 18-32-18z"/></g>
+  <text x="72" y="68" class="eyebrow" fill="#00D9FF">HONEST APPROUTER · УСЛОВНЫЙ ПРИМЕР</text><text x="72" y="119" class="headline">Каждому приложению — свой маршрут</text><text x="72" y="153" class="muted sub">Один компьютер и один сервер могут одновременно использовать разные VPN-профили</text>
+  <g filter="url(#shadow)"><rect x="72" y="214" width="390" height="250" rx="22" class="card"/><rect x="72" y="504" width="390" height="250" rx="22" class="card"/><rect x="553" y="274" width="334" height="420" rx="26" fill="#1E1C38" stroke="#5B5397" stroke-width="2"/><rect x="978" y="214" width="390" height="250" rx="22" class="card"/><rect x="978" y="504" width="390" height="250" rx="22" class="card"/></g>
+  <text x="98" y="248" class="eyebrow" fill="#B8B4F4">WINDOWS</text>
+  <g transform="translate(98 275)"><circle cx="34" cy="34" r="34" fill="#229ED9"/><path d="M18 32l34-13-7 34-12-10-8 7 2-12z" fill="#F0EEF9"/><text x="88" y="29" class="card-title">Telegram.exe</text><text x="88" y="55" class="muted body">Правило: профиль «Эстония»</text></g><path d="M100 372h336" stroke="#3A3563"/>
+  <g transform="translate(98 394)"><rect width="46" height="42" rx="7" fill="#2E4A73"/><rect y="14" width="46" height="14" fill="#121212"/><rect y="28" width="46" height="14" fill="#F0EEF9"/><text x="64" y="18" class="body" font-weight="700">Эстония</text><text x="64" y="40" class="muted small">VPN-профиль EE · Xray</text><circle cx="326" cy="21" r="7" fill="#32D583"/></g>
+  <text x="98" y="538" class="eyebrow" fill="#B8B4F4">WINDOWS</text>
+  <g transform="translate(98 565)"><circle cx="34" cy="34" r="34" fill="#F0EEF9"/><path d="M34 34L14 0a34 34 0 0129 1z" fill="#FF5277"/><path d="M34 34h39a34 34 0 01-18 29z" fill="#FFAD19"/><path d="M34 34L55 63A34 34 0 0114 0z" fill="#32D583"/><circle cx="34" cy="34" r="14" fill="#4AA4F4" stroke="#F0EEF9" stroke-width="3"/><text x="88" y="29" class="card-title">Chrome.exe</text><text x="88" y="55" class="muted body">Правило: профиль «США»</text></g><path d="M100 662h336" stroke="#3A3563"/>
+  <g transform="translate(98 684)"><rect width="46" height="42" rx="7" fill="#F0EEF9"/><path d="M0 6h46M0 18h46M0 30h46" stroke="#FF5277" stroke-width="5"/><rect width="21" height="22" rx="5" fill="#31538B"/><text x="64" y="18" class="body" font-weight="700">США</text><text x="64" y="40" class="muted small">VPN-профиль US · Xray</text><circle cx="326" cy="21" r="7" fill="#32D583"/></g>
+  <g transform="translate(589 310)"><rect width="262" height="348" rx="22" fill="url(#brand)"/><circle cx="131" cy="74" r="49" fill="#17152E" opacity=".82"/><path d="M99 77c18-35 33 35 51 0s33 35 51 0" fill="none" stroke="#00D9FF" stroke-width="6" stroke-linecap="round"/><circle cx="131" cy="74" r="7" fill="#F0EEF9"/><text x="131" y="153" text-anchor="middle" font-size="25" font-weight="750">HONEST</text><text x="131" y="179" text-anchor="middle" class="sub">AppRouter</text><rect x="28" y="211" width="206" height="56" rx="13" fill="#17152E" opacity=".62"/><text x="131" y="236" text-anchor="middle" class="small" font-weight="700">ПРАВИЛО МАРШРУТИЗАЦИИ</text><text x="131" y="257" text-anchor="middle" class="small">процесс → профиль</text><text x="131" y="300" text-anchor="middle" class="small">DIRECT · BLOCK · VPN</text><circle cx="75" cy="321" r="5" fill="#32D583"/><circle cx="131" cy="321" r="5" fill="#FF5277"/><circle cx="187" cy="321" r="5" fill="#00D9FF"/></g>
+  <text x="1004" y="248" class="eyebrow" fill="#B8B4F4">LINUX · SYSTEMD</text>
+  <g transform="translate(1004 275)"><rect width="68" height="68" rx="18" fill="#229ED9"/><path d="M18 32l34-13-7 34-12-10-8 7 2-12z" fill="#F0EEF9"/><text x="88" y="29" class="card-title">telegram-bot.service</text><text x="88" y="55" class="muted body">запуск через har run</text></g><path d="M1006 372h336" stroke="#3A3563"/>
+  <g transform="translate(1004 394)"><rect width="46" height="42" rx="7" fill="#F0EEF9"/><rect width="46" height="14" rx="7" fill="#C8394B"/><rect y="28" width="46" height="14" fill="#31538B"/><text x="64" y="18" class="body" font-weight="700">Нидерланды</text><text x="64" y="40" class="muted small">namespace → профиль NL</text><circle cx="326" cy="21" r="7" fill="#32D583"/></g>
+  <text x="1004" y="538" class="eyebrow" fill="#B8B4F4">LINUX · CLI</text>
+  <g transform="translate(1004 565)"><rect width="68" height="68" rx="18" fill="#17152E" stroke="#8873DA"/><path d="M17 25l12 10-12 10M35 46h17" fill="none" stroke="#B8B4F4" stroke-width="4" stroke-linecap="round"/><text x="88" y="29" class="card-title">Codex</text><text x="88" y="55" class="muted body">har run --mode namespace</text></g><path d="M1006 662h336" stroke="#3A3563"/>
+  <g transform="translate(1004 684)"><rect width="46" height="42" rx="7" fill="#F0EEF9"/><path d="M0 6h46M0 18h46M0 30h46" stroke="#FF5277" stroke-width="5"/><rect width="21" height="22" rx="5" fill="#31538B"/><text x="64" y="18" class="body" font-weight="700">США</text><text x="64" y="40" class="muted small">namespace → профиль US</text><circle cx="326" cy="21" r="7" fill="#32D583"/></g>
+  <path d="M462 338C500 338 516 383 553 410" class="route"/><path d="M462 630C503 630 520 580 553 555" class="route"/><path d="M887 410C926 382 942 338 978 338" class="route"/><path d="M887 555C926 581 942 630 978 630" class="route"/>
+  <rect x="72" y="804" width="1296" height="48" rx="24" fill="#1E1C38" stroke="#3A3563"/><circle cx="104" cy="828" r="8" fill="#FFAD19"/><text x="124" y="834" class="small">Названия стран и приложений — пример настройки. Реальные адреса серверов, UUID и ключи в репозитории не публикуются.</text>
 </svg>
