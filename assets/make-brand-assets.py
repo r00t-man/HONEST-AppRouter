@@ -14,19 +14,18 @@
 
 from pathlib import Path
 import io
+import os
 
 from PIL import Image, ImageDraw
 
-ROOT = Path(r"C:\Users\William\honest-approuter")
-SRC = Path(
-    r"C:\Users\William\AppData\Roaming\local-development-cache\harness\attachments\v1\objects\97"
-    r"\974755408b20f00a2fe5a0c7f5c9857a5821cb7b1515931e71f227f200dec74a"
-)
-
+ROOT = Path(__file__).resolve().parents[1]
 BRANDING = ROOT / "assets" / "branding"
 ICONS = ROOT / "assets" / "icons"
 BRANDING.mkdir(parents=True, exist_ok=True)
 ICONS.mkdir(parents=True, exist_ok=True)
+
+# Исходник можно переопределить без привязки к конкретному ПК или инструменту разработки.
+SRC = Path(os.environ.get("HONEST_LOGO_SOURCE", BRANDING / "honest-logo-full.png"))
 
 logo = Image.open(SRC).convert("RGBA")
 print("source:", logo.size)
