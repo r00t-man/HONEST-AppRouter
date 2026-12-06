@@ -106,6 +106,35 @@ sudo systemctl enable --now honest-approuter.service
 sudo apt install ./honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
 ```
 
+### Проверка скачанных пакетов из GitHub Releases
+
+GitHub не допускает `~` в именах файлов и заменяет его на точку: в релизе пакеты
+называются `honest-approuter_0.3.0.alpha.dev_amd64.deb`, а в `SHA256SUMS.txt` внутри
+релиза имя записано с `~` (как в репозитории). Сами хеши совпадают — расходится только имя.
+
+Простая проверка суммы скачанного файла:
+
+```bash
+sha256sum honest-approuter_0.3.0.alpha.dev_amd64.deb
+# сравните с нужной строкой из SHA256SUMS.txt
+```
+
+Проверка по таблице без переименования файлов:
+
+```bash
+sed 's/\r$//; s/0\.3\.0~alpha\.dev/0.3.0.alpha.dev/' SHA256SUMS.txt | sha256sum -c -
+```
+
+Ожидаемые значения:
+
+```
+421553200526168d5076d1f59fde9615dd2409e5ba9f7f1ca7527fc97318882a  honest-approuter_0.3.0~alpha.dev_amd64.deb
+36bd7ff1053fa37ca2e6bc430c33129926661b7d8086114c5be9a37114de5547  honest-approuter-awg-engine_0.3.0~alpha.dev_amd64.deb
+```
+
+Установщик `scripts/install-linux.sh` учитывает это автоматически: пробует имя с точкой,
+затем с `~`, затем резервный путь `main/release`, и сверяет именно хеш.
+
 ### Первый запуск и проверка
 
 ```bash

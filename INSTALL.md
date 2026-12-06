@@ -64,3 +64,8 @@ har status
 har profiles list
 sudo har run --via "<профиль>" -- curl https://api.ipify.org
 ```
+
+> **Имена файлов в релизе.** GitHub заменяет `~` на `.` в именах assets: скачанный пакет
+> называется `honest-approuter_0.3.0.alpha.dev_amd64.deb`, а в `SHA256SUMS.txt` имя указано
+> с `~`. Хеши совпадают. Проверка без переименования:
+> `sed 's/\r$//; s/0\.3\.0~alpha\.dev/0.3.0.alpha.dev/' SHA256SUMS.txt | sha256sum -c -`
