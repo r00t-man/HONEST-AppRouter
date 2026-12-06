@@ -10,8 +10,38 @@
 
 ## 1. Установка и запуск
 
+### Пакеты из GitHub Releases
+
+Скачайте `honest-approuter_0.3.0.alpha.dev_amd64.deb` и `SHA256SUMS.txt` из
+[релиза v0.3.0-alpha.dev](https://github.com/r00t-man/HONEST-AppRouter/releases/tag/v0.3.0-alpha.dev)
+в один каталог. Если нужен опциональный модуль AWG, скачайте его DEB туда же.
+
+В манифесте у версий стоит `~alpha.dev`, а в именах скачанных DEB — `.alpha.dev`.
+Команда ниже приводит имена к виду GitHub и проверяет скачанные пакеты. Устанавливайте
+их только после того, как для каждого скачанного DEB появится `OK`:
+
 ```bash
+sed 's/\r$//; s/0\.3\.0~alpha\.dev/0.3.0.alpha.dev/' SHA256SUMS.txt |
+  sha256sum --check --ignore-missing -
+```
+
+```bash
+sudo apt install ./honest-approuter_0.3.0.alpha.dev_amd64.deb
+```
+
+### Пакеты из полного клона
+
+В каталоге `release/` используются исходные имена с `~alpha.dev`. Используйте
+манифест из этого же каталога без замены имён:
+
+```bash
+sha256sum --check SHA256SUMS.txt
 sudo apt install ./honest-approuter_0.3.0~alpha.dev_amd64.deb
+```
+
+### Запуск
+
+```bash
 sudo systemctl enable --now honest-approuter      # демон и локальные прокси
 sudo har tui                                      # интерфейс
 ```
