@@ -54,6 +54,12 @@ HONEST AppRouter v0.1.0-alpha использует перечисленные н
 - Логотип HONEST VPN (пчела, планета, кольца) — собственность HONEST VPN, используется без изменений.
 - Упрощённая иконка приложения и состояния трея нарисованы программно
   (`assets/make-brand-assets.py`, Pillow) на основе фирменных цветов.
+- В документационных схемах `assets/diagrams/*.png` использованы изображения Telegram и
+  Google Chrome из проекта [gilbarbara/logos](https://github.com/gilbarbara/logos):
+  [telegram.svg](https://github.com/gilbarbara/logos/blob/main/logos/telegram.svg) и
+  [chrome.svg](https://github.com/gilbarbara/logos/blob/main/logos/chrome.svg).
+  Названия и товарные знаки принадлежат их владельцам; изображения показывают только
+  условные примеры маршрутизации и не означают партнёрство или одобрение продукта.
 
 ## 7. Что НЕ используется
 

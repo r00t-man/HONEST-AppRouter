@@ -37,7 +37,7 @@
 
 ## Как это работает
 
-![Общая схема маршрутизации HONEST AppRouter](assets/diagrams/product-overview.svg)
+![Общая схема маршрутизации HONEST AppRouter](assets/diagrams/product-overview.png)
 
 На условном примере Telegram на Windows выходит через Эстонию, Chrome — через США,
 Telegram-бот на Linux — через Нидерланды, а Codex — через США. Это четыре независимых
@@ -48,7 +48,7 @@ AppRouter не превращает весь компьютер или серв�
 
 ### Windows: маршрутизация выбранных приложений
 
-![Архитектура HONEST AppRouter на Windows](assets/diagrams/windows-flow.svg)
+![Архитектура HONEST AppRouter на Windows](assets/diagrams/windows-flow.png)
 
 WPF-интерфейс сохраняет правила вида «процесс → профиль». ProxyBridge + WinDivert
 перенаправляют соединения только выбранных приложений в отдельные локальные SOCKS5-порты
@@ -57,7 +57,7 @@ Xray. Служебные процессы всегда идут `DIRECT`, что
 
 ### Linux: отдельная изолированная сеть для каждой команды
 
-![Архитектура HONEST AppRouter на Linux](assets/diagrams/linux-flow.svg)
+![Архитектура HONEST AppRouter на Linux](assets/diagrams/linux-flow.png)
 
 Режим `namespace` создаёт для каждой команды отдельный network namespace, собственный DNS
 и Xray TUN. Для службы Telegram-бота unit должен запускать сам процесс через `har run` —
