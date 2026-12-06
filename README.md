@@ -35,6 +35,39 @@
 
 ---
 
+## Как это работает
+
+![Общая схема маршрутизации HONEST AppRouter](assets/diagrams/product-overview.svg)
+
+AppRouter не превращает весь компьютер или сервер в глобальный VPN-шлюз. Пользователь
+явно выбирает приложение, команду и маршрут: `DIRECT`, `BLOCK` или конкретный VPN-профиль.
+Перед применением конфигурация Xray проверяется; при ошибке сохраняется рабочее состояние.
+
+<details>
+<summary><strong>Схема Linux: CLI/TUI, daemon и namespace</strong></summary>
+
+![Архитектура HONEST AppRouter на Linux](assets/diagrams/linux-flow.svg)
+
+Режим `namespace` изолирует только запущенную через `har run` команду. Основной network
+namespace сервера, Docker и другие службы не перенаправляются. Режим `env` доступен для
+программ, которые сами соблюдают переменные прокси, но не гарантирует полный перехват.
+</details>
+
+<details>
+<summary><strong>Схема Windows: WPF, ProxyBridge и Xray</strong></summary>
+
+![Архитектура HONEST AppRouter на Windows](assets/diagrams/windows-flow.svg)
+
+ProxyBridge + WinDivert перенаправляют соединения только выбранных приложений в локальный
+SOCKS5-порт Xray. Служебные процессы всегда идут `DIRECT`, чтобы исключить петлю. Kill Switch
+и активный перехват взаимоисключаются из-за порядка обработки соединений в Windows.
+</details>
+
+Подробное техническое описание: [общая архитектура](docs/ARCHITECTURE.md) и
+[архитектура Linux](docs/linux/ARCHITECTURE.md).
+
+---
+
 ## Установка на Linux
 
 ### Требования
